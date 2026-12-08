@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XoloAI Software Company — Complete Master Ecosystem (PAS-999)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#000000;color:#D4D4D8;display:flex;height:100vh;overflow:hidden}
+.side{width:252px;background:#050507;border-right:1.5px solid #3D0008;padding:11px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;flex-shrink:0}
+.logo-circle{width:54px;height:54px;background:#000;border:2.5px solid #FF0015;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(255,0,21,0.85);flex-shrink:0}
+.imp{color:#FF0015;font-weight:800}
+.nav{width:100%;text-align:left;background:#0A0A0C;border:1px solid #2B0006;color:#A1A1AA;padding:6.5px 9px;border-radius:8px;cursor:pointer;font-size:11.5px;margin-top:4px;font-weight:600;display:flex;align-items:center;gap:7px}
+.nav:hover,.nav.on{border-color:#FF0015;background:#1A0004;color:#FF0015;font-weight:800}
+.main{flex:1;display:flex;flex-direction:column;padding:10px 14px;gap:9px;min-width:0;background:#000000;height:100vh}
+.top{background:#070709;border:1.5px solid #3D0008;padding:6px 11px;border-radius:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.sec{display:none;flex:1;flex-direction:column;gap:9px;overflow-y:auto;min-height:0}.sec.on{display:flex}
+.chat{flex:1;background:#060608;border:1.5px solid #3D0008;border-radius:12px;padding:13px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.msg{padding:9px 13px;border-radius:12px;max-width:85%;font-size:13.5px;line-height:1.5;white-space:pre-wrap}
+.u{background:#1F0005;border:1.5px solid #FF0015;color:#FFFFFF;align-self:flex-end}
+.a{background:#0C0C0F;border:1px solid #3D0008;color:#E4E4E7;align-self:flex-start}
+.box{flex-shrink:0;background:#070709;border:2px solid #FF0015;border-radius:13px;padding:9px;display:flex;gap:7px;align-items:center;box-shadow:0 0 20px rgba(255,0,21,0.4)}
+input,select{background:#000000;border:1px solid #4A000A;color:#FFFFFF;padding:8px 10px;border-radius:8px;font-size:13px;outline:none}
+input:focus,select:focus{border-color:#FF0015}
+.btn-r{background:#FF0015;color:#000000;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.btn-r:hover{background:#FFFFFF;color:#000000}
+.btn-o{background:#000000;color:#FF0015;border:1px solid #FF0015;padding:7px 10px;border-radius:8px;font-size:11.5px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.card{background:#09090C;border:1px solid #3D0008;padding:12px;border-radius:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
+.fcard{background:#0E0E12;border:1px solid #3D0008;padding:10px;border-radius:9px;cursor:pointer}.fcard:hover{border-color:#FF0015}
+#dmModal{position:fixed;inset:0;background:rgba(0,0,0,0.88);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+@media(max-width:760px){.side{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ENCRYPTED DM & AUTO-CONNECT MODAL -->
+<div id="dmModal">
+  <div class="card" style="width:100%;max-width:400px;border:1.5px solid #FF0015">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="imp">✉️ XoloConnect Encrypted DM</span>
+      <button onclick="document.getElementById('dmModal').style.display='none'" style="background:none;border:none;color:#FF0015;font-size:17px;cursor:pointer">✕</button>
+    </div>
+    <div id="dmLog" style="height:130px;overflow-y:auto;background:#000;border:1px solid #3D0008;border-radius:8px;padding:8px;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12px">
+      <div class="msg a">Connected on XoloAI Secure Network ✔</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <input id="dmInp" style="flex:1" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendDm()">
+      <button class="btn-r" onclick="sendDm()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEFT SIDEBAR -->
+<div class="side">
+  <div>
+    <div style="display:flex;align-items:center;gap:9px">
+      <div class="logo-circle">
+        <svg width="42" height="42" viewBox="0 0 1000 1000">
+          <polygon points="275,725 486,426 720,145 510,444" fill="#FF0015"/>
+          <polygon points="355,282 448,282 528,362 511,385 436,310 408,310 484,386 467,409 355,282" fill="#FF0015"/>
+          <polygon points="641,588 548,588 468,508 485,485 560,560 588,560 512,484 529,461 641,588" fill="#FF0015"/>
+        </svg>
+      </div>
+      <div>
+        <div style="font-size:18px;font-weight:900;color:#FFFFFF">Xolo<span style="color:#FF0015">AI</span> <span style="background:#FF0015;color:#000;font-size:9.5px;padding:2px 5px;border-radius:4px;font-weight:900">150+</span></div>
+        <div style="font-size:9.5px;color:#FF0015;font-weight:800">King of Hindustan • Ansharma Seth</div>
+        <div style="font-size:9.5px;color:#FF0015">● 30 Days Free Trial</div>
+      </div>
+    </div>
+
+    <div style="margin-top:7px">
+      <select id="modelSelect" style="width:100%;padding:5px;font-size:11px;color:#FF0015;font-weight:bold"></select>
+    </div>
+
+    <div style="margin-top:5px">
+      <button class="nav on" onclick="openSec('chat',this)">💬 Smart Chat & Siri</button>
+      <button class="nav" onclick="openSec('studio',this)">🎨 Image, Video & Prompt</button>
+      <button class="nav" onclick="openSec('agents',this)">🤖 6 XoloAI Agents</button>
+      <button class="nav" onclick="openSec('models',this)">🔮 16 AI Models</button>
+      <button class="nav" onclick="openSec('pay',this)">💳 XoloAI Super Pay</button>
+      <button class="nav" onclick="openSec('map',this)">🗺️ 3D International Map</button>
+      <button class="nav" onclick="openSec('mart',this)">🛒 XoloAI Mart & Store</button>
+      <button class="nav" onclick="openSec('social',this)">📱 XoloSocial (Max 5)</button>
+      <button class="nav" onclick="openSec('health',this)">🏥 Healthcare AI</button>
+      <button class="nav" onclick="openSec('apps',this)">🇮🇳 10+ Apps & A1–A12</button>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:5px;margin-top:7px">
+    <button onclick="openSec('pay')" class="btn-r" style="width:100%;padding:6.5px;font-size:11px">🌐 Global Pay (0% Fee)</button>
+    <button onclick="openSec('pay')" class="btn-o" style="width:100%;padding:6.5px;font-size:11px">👑 Plans ($80–$500)</button>
+  </div>
+</div>
+
+<!-- MAIN WORKSPACE -->
+<div class="main">
+  <div class="top">
+    <span style="font-size:12px"><span class="imp">XoloAI Software Company</span> • Complete Master Ecosystem (PAS-999)</span>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid #FF0015;padding:3px 7px;border-radius:7px">
+      <span class="imp" style="font-size:11px">🔑 Key:</span>
+      <input id="kInp" type="text" autocomplete="off" style="padding:3px 6px;width:130px;font-size:11.5px;border:none" placeholder="API Key (Optional)">
+      <button type="button" class="btn-r" style="padding:4px 8px;font-size:11px" onclick="saveKey()">Save</button>
+    </div>
+  </div>
+
+  <!-- 1. CLEAN CHAT -->
+  <div id="sec-chat" class="sec on">
+    <div id="chatBox" class="chat">
+      <div class="msg a"><span class="imp">XoloAI Software Company (King of Hindustan • Ansharma Seth):</span>
+Jai Hind! Aapka complete <span class="imp">XoloAI Master Ecosystem</span> live hai — <span class="imp">16 Models</span>, <span class="imp">6 Agents</span>, <span class="imp">8K Image/Video/Prompt Studio</span>, <span class="imp">Super Pay (Youth + 18+ Global)</span>, <span class="imp">3D Map</span>, <span class="imp">XoloMart</span>, <span class="imp">XoloSocial (Max 5)</span>, <span class="imp">Healthcare</span> aur <span class="imp">10+ Swadeshi Apps</span> sab ek hi jagah ready hain!</div>
+    </div>
+  </div>
+
+  <!-- 2. IMAGE, VIDEO & PROMPT STUDIO -->
+  <div id="sec-studio" class="sec">
+    <div class="card">
+      <span class="imp" style="font-size:14px">🎨 XoloAI Creative Studio — 8K Image, AI Video & Pro Prompt Generator</span>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <input id="studioIdea" style="flex:1;min-width:220px" value="Futuristic Indian King in Black and Red Cyber Armor, 8K">
+        <button type="button" class="btn-o" onclick="buildProPrompt()">✨ Pro Prompt</button>
+        <button type="button" class="btn-r" onclick="generateAiImage()">🎨 8K Image</button>
+        <button type="button" class="btn-r" onclick="generateAiVideo()">🎬 AI Video</button>
+      </div>
+      <div style="margin-top:8px;background:#000;border:1px solid #3D0008;border-radius:8px;padding:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="imp" style="font-size:11px">✨ Generated Master Prompt:</span>
+          <button type="button" class="btn-o" style="padding:2px 7px;font-size:10px" onclick="navigator.clipboard.writeText(document.getElementById('proPromptOut').innerText);alert('✅ Copied!')">📋 Copy</button>
+        </div>
+        <p id="proPromptOut" style="font-size:11.5px;margin-top:4px">Ultra-detailed 8K Cinema Masterpiece: Futuristic Indian King in Black and Red Cyber Armor, dramatic crimson rim lighting, Unreal Engine 5.4.</p>
+      </div>
+      <div class="grid" style="margin-top:9px">
+        <div class="card" style="text-align:center">
+          <span class="imp" style="font-size:12px">🖼️ 8K AI Image Output</span>
+          <div id="imgPreviewBox" style="margin-top:7px;min-height:160px;background:#000;border:1px solid #FF0015;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden">
