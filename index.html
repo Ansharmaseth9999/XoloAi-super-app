@@ -6,30 +6,31 @@
 <title>XoloAI Software Company — Complete Master Super-App (PAS-999)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-html,body{background:#000000;color:#E4E4E7;display:flex;height:100dvh;width:100vw;overflow:hidden}
-.side{width:248px;background:#050507;border-right:1.5px solid #3D0008;padding:10px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;flex-shrink:0}
+body{background:#000000;color:#E4E4E7;display:flex;min-height:100vh;width:100%;overflow-x:hidden}
+.side{width:248px;background:#050507;border-right:1.5px solid #3D0008;padding:10px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0}
 .logo-circle{width:50px;height:50px;background:#000;border:2.5px solid #FF0015;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(255,0,21,0.85);flex-shrink:0}
 .imp{color:#FF0015;font-weight:800}
 .nav{width:100%;text-align:left;background:#0A0A0C;border:1px solid #2B0006;color:#A1A1AA;padding:6px 9px;border-radius:8px;cursor:pointer;font-size:11.5px;margin-top:3.5px;font-weight:600;display:flex;align-items:center;gap:7px}
 .nav:hover,.nav.on{border-color:#FF0015;background:#1A0004;color:#FF0015;font-weight:800}
-.main{flex:1;display:flex;flex-direction:column;padding:9px 14px;gap:8px;min-width:0;background:#000000;height:100dvh;overflow:hidden}
-.top{background:#070709;border:1.5px solid #3D0008;padding:6px 11px;border-radius:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex-shrink:0}
-.sec{display:none;flex:1;flex-direction:column;gap:8px;overflow-y:auto;min-height:0;padding-right:2px}.sec.on{display:flex}
-.chat{flex:1;min-height:0;background:#060608;border:1.5px solid #3D0008;border-radius:12px;padding:13px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
-.msg{padding:10px 14px;border-radius:12px;max-width:86%;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.u{background:#1F0005;border:1.5px solid #FF0015;color:#FFFFFF;align-self:flex-end}
-.a{background:#0C0C0F;border:1px solid #3D0008;color:#E4E4E7;align-self:flex-start}
+.main{flex:1;display:flex;flex-direction:column;padding:10px 14px;gap:9px;min-width:0;background:#000000;padding-bottom:40px}
+.top{background:#070709;border:1.5px solid #3D0008;padding:6px 11px;border-radius:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 
-/* ALWAYS VISIBLE BOTTOM PILL BAR: LEFT (+), CENTER INPUT, RIGHT (MIC, SPEAKER, SEND) */
-.dock-wrap{flex-shrink:0;display:flex;flex-direction:column;gap:4px}
+/* PROMINENT ALWAYS-VISIBLE PILL BAR RIGHT ABOVE CHAT (NEVER HIDES BEHIND TASKBAR) */
+.dock-wrap{display:flex;flex-direction:column;gap:4px}
 .attach-tag{display:none;align-items:center;gap:6px;background:#1A0004;border:1px solid #FF0015;color:#FF0015;font-size:11px;padding:3px 9px;border-radius:7px;width:fit-content}
-.box{background:#08080B;border:2px solid #FF0015;border-radius:26px;padding:7px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 0 22px rgba(255,0,21,0.45)}
+.box{background:#08080B;border:2px solid #FF0015;border-radius:26px;padding:7px 11px;display:flex;gap:8px;align-items:center;box-shadow:0 0 22px rgba(255,0,21,0.55)}
 .plus-btn{width:36px;height:36px;border-radius:50%;background:#140003;border:1.5px solid #FF0015;color:#FF0015;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .plus-btn:hover{background:#FF0015;color:#000000}
 .icon-btn{width:34px;height:34px;border-radius:50%;background:#0F0F14;border:1px solid #4A000A;color:#FF0015;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .icon-btn:hover{border-color:#FF0015;background:#1F0005}
 .send-btn{background:#FF0015;color:#000000;border:none;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 0 12px rgba(255,0,21,0.7)}
 .send-btn:hover{background:#FFFFFF;color:#000000}
+
+.sec{display:none;flex-direction:column;gap:8px}.sec.on{display:flex}
+.chat{min-height:220px;max-height:380px;background:#060608;border:1.5px solid #3D0008;border-radius:12px;padding:13px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.msg{padding:10px 14px;border-radius:12px;max-width:86%;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.u{background:#1F0005;border:1.5px solid #FF0015;color:#FFFFFF;align-self:flex-end}
+.a{background:#0C0C0F;border:1px solid #3D0008;color:#E4E4E7;align-self:flex-start}
 
 input,select,textarea{background:#000000;border:1px solid #4A000A;color:#FFFFFF;padding:8px 10px;border-radius:8px;font-size:13px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#FF0015}
@@ -118,15 +119,16 @@ input:focus,select:focus,textarea:focus{border-color:#FF0015}
     </div>
   </div>
 
-  <!-- 1. CLEAN CHAT -->
-  <div id="sec-chat" class="sec on">
-    <div id="chatBox" class="chat">
-      <div class="msg a"><span class="imp">XoloAI Software Company (King of Hindustan • Ansharma Seth):</span>
-Jai Hind! Neeche <span class="imp">+ (Photo/Video/Files Upload)</span>, <span class="imp">🎙️ Mic</span>, <span class="imp">🔊 Speaker</span> aur <span class="imp">Send ➤</span> button ke saath aapka poora <span class="imp">XoloAI Super-App</span> live hai! Sidebar se aap <span class="imp">8K Image/Video/Prompt Demo</span>, <span class="imp">Full-Stack Coding IDE</span>, <span class="imp">Business Development</span>, <span class="imp">16 Models</span>, <span class="imp">6 Agents</span>, <span class="imp">Super Pay</span>, <span class="imp">3D Map</span>, <span class="imp">XoloMart</span> aur <span class="imp">XoloSocial</span> sab chala sakte hain!</div>
+  <!-- ALWAYS VISIBLE MESSAGE BAR: LEFT (+), CENTER INPUT, RIGHT (MIC, SPEAKER, SEND) -->
+  <input type="file" id="fileUp" accept="image/*,video/*,.pdf,.doc,.docx,.txt,.py,.js,.html" style="display:none" onchange="handleAttach(this)">
+  <div class="dock-wrap">
+    <div id="attachBadge" class="attach-tag">
+      <span id="attachName">📎 File attached</span>
+      <button type="button" onclick="clearAttach()" style="background:none;border:none;color:#FFF;cursor:pointer;font-weight:bold">✕</button>
     </div>
-  </div>
-
-  <!-- 2. IMAGE, VIDEO, PROMPT & PROMPT DEMO GENERATOR -->
-  <div id="sec-studio" class="sec">
-    <div class="card">
-
+    <div class="box">
+      <button type="button" class="plus-btn" onclick="document.getElementById('fileUp').click()" title="Upload Photo, Video or Files">+</button>
+      <input id="mInp" type="text" autocomplete="off" style="flex:1;border:none;background:transparent;font-size:14px;padding:6px" placeholder="यहाँ अपना सवाल लिखें या + से Photo/Video/File भेजें..." onkeydown="if(event.key==='Enter'){replyNow();}">
+      <button type="button" class="icon-btn" onclick="startMic()" title="Voice Input">🎙️</button>
+      <button type="button" class="icon-btn" onclick="speakLast()" title="Speaker (Listen Reply)">🔊</button>
+      <button type="button" class="send-btn" onclick="replyNow()">Send ➤</button>
