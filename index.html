@@ -5,55 +5,65 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XoloAI Software Company — Complete Master Super-App (PAS-999)</title>
 <style>
+:root{
+  --bg:#0E1015;
+  --panel:#161922;
+  --deep:#090A0E;
+  --accent:#00D4FF;
+  --glow:rgba(0,212,255,0.35);
+  --text:#FFFFFF;
+  --muted:#A1A1AA;
+  --border:#262B38;
+}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#000000;color:#E4E4E7;display:flex;min-height:100vh;width:100%;overflow-x:hidden}
-.side{width:248px;background:#050507;border-right:1.5px solid #3D0008;padding:10px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0}
-.logo-circle{width:50px;height:50px;background:#000;border:2.5px solid #FF0015;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(255,0,21,0.85);flex-shrink:0}
-.imp{color:#FF0015;font-weight:800}
-.nav{width:100%;text-align:left;background:#0A0A0C;border:1px solid #2B0006;color:#A1A1AA;padding:6px 9px;border-radius:8px;cursor:pointer;font-size:11.5px;margin-top:3.5px;font-weight:600;display:flex;align-items:center;gap:7px}
-.nav:hover,.nav.on{border-color:#FF0015;background:#1A0004;color:#FF0015;font-weight:800}
-.main{flex:1;display:flex;flex-direction:column;padding:10px 14px;gap:9px;min-width:0;background:#000000;padding-bottom:40px}
-.top{background:#070709;border:1.5px solid #3D0008;padding:6px 11px;border-radius:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+html,body{background:var(--bg);color:var(--text);display:flex;height:100dvh;width:100vw;overflow:hidden}
+.side{width:248px;background:var(--panel);border-right:1px solid var(--border);padding:10px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;flex-shrink:0}
+.logo-circle{width:54px;height:54px;background:#090A0E;border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px var(--glow);flex-shrink:0;padding:5px}
+.imp{color:var(--accent);font-weight:800}
+.nav{width:100%;text-align:left;background:var(--deep);border:1px solid var(--border);color:var(--muted);padding:6px 9px;border-radius:8px;cursor:pointer;font-size:11.5px;margin-top:3.5px;font-weight:600;display:flex;align-items:center;gap:7px;transition:0.15s}
+.nav:hover,.nav.on{border-color:var(--accent);background:rgba(0,212,255,0.1);color:var(--text);font-weight:800}
 
-/* PROMINENT ALWAYS-VISIBLE PILL BAR RIGHT ABOVE CHAT (NEVER HIDES BEHIND TASKBAR) */
-.dock-wrap{display:flex;flex-direction:column;gap:4px}
-.attach-tag{display:none;align-items:center;gap:6px;background:#1A0004;border:1px solid #FF0015;color:#FF0015;font-size:11px;padding:3px 9px;border-radius:7px;width:fit-content}
-.box{background:#08080B;border:2px solid #FF0015;border-radius:26px;padding:7px 11px;display:flex;gap:8px;align-items:center;box-shadow:0 0 22px rgba(255,0,21,0.55)}
-.plus-btn{width:36px;height:36px;border-radius:50%;background:#140003;border:1.5px solid #FF0015;color:#FF0015;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.plus-btn:hover{background:#FF0015;color:#000000}
-.icon-btn{width:34px;height:34px;border-radius:50%;background:#0F0F14;border:1px solid #4A000A;color:#FF0015;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.icon-btn:hover{border-color:#FF0015;background:#1F0005}
-.send-btn{background:#FF0015;color:#000000;border:none;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 0 12px rgba(255,0,21,0.7)}
-.send-btn:hover{background:#FFFFFF;color:#000000}
+/* MAIN AREA WITH EXTRA BOTTOM CLEARANCE (32px) SO TYPING BOX SITS WELL ABOVE TASKBAR */
+.main{flex:1;display:flex;flex-direction:column;padding:10px 16px 32px 16px;gap:9px;min-width:0;background:var(--bg);height:100dvh;overflow:hidden}
+.top{background:var(--panel);border:1px solid var(--border);padding:6px 11px;border-radius:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex-shrink:0}
+.sec{display:none;flex:1;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}.sec.on{display:flex}
+.chat{flex:1;min-height:0;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:13px;max-width:85%;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.u{background:rgba(0,212,255,0.14);border:1.5px solid var(--accent);color:var(--text);align-self:flex-end}
+.a{background:var(--deep);border:1px solid var(--border);color:var(--text);align-self:flex-start}
 
-.sec{display:none;flex-direction:column;gap:8px}.sec.on{display:flex}
-.chat{min-height:220px;max-height:380px;background:#060608;border:1.5px solid #3D0008;border-radius:12px;padding:13px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
-.msg{padding:10px 14px;border-radius:12px;max-width:86%;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.u{background:#1F0005;border:1.5px solid #FF0015;color:#FFFFFF;align-self:flex-end}
-.a{background:#0C0C0F;border:1px solid #3D0008;color:#E4E4E7;align-self:flex-start}
+/* ELEVATED BOTTOM MESSAGE BAR (LIFTED ABOVE TASKBAR) */
+.dock-wrap{flex-shrink:0;display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.attach-tag{display:none;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--accent);color:var(--accent);font-size:11px;padding:3px 9px;border-radius:7px;width:fit-content}
+.box{background:var(--panel);border:2px solid var(--accent);border-radius:26px;padding:7px 11px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 24px var(--glow)}
+.plus-btn{width:36px;height:36px;border-radius:50%;background:var(--deep);border:1.5px solid var(--accent);color:var(--accent);font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.plus-btn:hover{background:var(--accent);color:#090A0E}
+.icon-btn{width:34px;height:34px;border-radius:50%;background:var(--deep);border:1px solid var(--border);color:var(--accent);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-btn:hover{border-color:var(--accent)}
+.send-btn{background:var(--accent);color:#090A0E;border:none;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 0 12px var(--glow)}
+.send-btn:hover{filter:brightness(1.12)}
 
-input,select,textarea{background:#000000;border:1px solid #4A000A;color:#FFFFFF;padding:8px 10px;border-radius:8px;font-size:13px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#FF0015}
-.btn-r{background:#FF0015;color:#000000;border:none;padding:8px 13px;border-radius:8px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
-.btn-r:hover{background:#FFFFFF;color:#000000}
-.btn-o{background:#000000;color:#FF0015;border:1px solid #FF0015;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer;white-space:nowrap}
-.card{background:#09090C;border:1px solid #3D0008;padding:12px;border-radius:11px}
+input,select,textarea{background:var(--deep);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.btn-r{background:var(--accent);color:#090A0E;border:none;padding:8px 13px;border-radius:8px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.btn-o{background:var(--deep);color:var(--accent);border:1px solid var(--accent);padding:5px 9px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--border);padding:12px;border-radius:11px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
-.fcard{background:#0E0E12;border:1px solid #3D0008;padding:10px;border-radius:9px;cursor:pointer}.fcard:hover{border-color:#FF0015}
-#dmModal{position:fixed;inset:0;background:rgba(0,0,0,0.88);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+.fcard{background:var(--deep);border:1px solid var(--border);padding:10px;border-radius:9px;cursor:pointer}.fcard:hover{border-color:var(--accent)}
+#dmModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
 @media(max-width:760px){.side{display:none}}
 </style>
 </head>
 <body>
 
 <div id="dmModal">
-  <div class="card" style="width:100%;max-width:400px;border:1.5px solid #FF0015">
+  <div class="card" style="width:100%;max-width:400px;border:1.5px solid var(--accent)">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <span class="imp">✉️ XoloConnect Encrypted DM</span>
-      <button onclick="document.getElementById('dmModal').style.display='none'" style="background:none;border:none;color:#FF0015;font-size:17px;cursor:pointer">✕</button>
+      <button onclick="document.getElementById('dmModal').style.display='none'" style="background:none;border:none;color:var(--accent);font-size:17px;cursor:pointer">✕</button>
     </div>
-    <div id="dmLog" style="height:120px;overflow-y:auto;background:#000;border:1px solid #3D0008;border-radius:8px;padding:8px;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12px">
-      <div class="msg a">Connected on XoloAI Secure Network ✔</div>
+    <div id="dmLog" style="height:120px;overflow-y:auto;background:var(--deep);border:1px solid var(--border);border-radius:8px;padding:8px;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12px">
+      <div class="msg a">Connected on XoloAI Secure Network ✔️</div>
     </div>
     <div style="display:flex;gap:6px;margin-top:8px">
       <input id="dmInp" style="flex:1" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendDm()">
@@ -66,24 +76,25 @@ input:focus,select:focus,textarea:focus{border-color:#FF0015}
 <div class="side">
   <div>
     <div style="display:flex;align-items:center;gap:8px">
+      <!-- FULL-SIZE UNCUT LOGO WITH SAFE MARGIN -->
       <div class="logo-circle">
-        <svg width="38" height="38" viewBox="0 0 1000 1000">
-          <polygon points="275,725 486,426 720,145 510,444" fill="#FF0015"/>
-          <polygon points="355,282 448,282 528,362 511,385 436,310 408,310 484,386 467,409 355,282" fill="#FF0015"/>
-          <polygon points="641,588 548,588 468,508 485,485 560,560 588,560 512,484 529,461 641,588" fill="#FF0015"/>
+        <svg width="40" height="40" viewBox="150 80 700 780">
+          <polygon points="275,725 486,426 720,145 510,444" fill="#FF1E38"/>
+          <polygon points="355,282 448,282 528,362 511,385 436,310 408,310 484,386 467,409 355,282" fill="#FF1E38"/>
+          <polygon points="641,588 548,588 468,508 485,485 560,560 588,560 512,484 529,461 641,588" fill="#FF1E38"/>
         </svg>
       </div>
       <div>
-        <div style="font-size:17.5px;font-weight:900;color:#FFFFFF">Xolo<span style="color:#FF0015">AI</span> <span style="background:#FF0015;color:#000;font-size:9px;padding:2px 5px;border-radius:4px;font-weight:900">150+</span></div>
-        <div style="font-size:9.5px;color:#FF0015;font-weight:800">King of Hindustan • Ansharma Seth</div>
-        <div style="font-size:9.5px;color:#FF0015">● 30 Days Free Trial</div>
+        <div style="font-size:17.5px;font-weight:900">Xolo<span class="imp">AI</span> <span style="background:var(--accent);color:#090A0E;font-size:9px;padding:2px 5px;border-radius:4px;font-weight:900">150+</span></div>
+        <div style="font-size:9.5px;color:var(--accent);font-weight:800">King of Hindustan • Ansharma Seth</div>
+        <div style="font-size:9.5px;color:#4ade80">● 30 Days Free Trial</div>
       </div>
     </div>
 
-    <button type="button" class="btn-o" style="width:100%;margin-top:6px;padding:4px;font-size:10px" onclick="downloadOfficialLogo()">⬇️ Download HD Profile Logo</button>
+    <button type="button" class="btn-o" style="width:100%;margin-top:6px;padding:4px;font-size:10px" onclick="downloadFullLogoPng()">⬇️ Download Full Uncut PNG Logo</button>
 
     <div style="margin-top:5px">
-      <select id="modelSelect" style="width:100%;padding:5px;font-size:10.5px;color:#FF0015;font-weight:bold"></select>
+      <select id="modelSelect" style="width:100%;padding:5px;font-size:10.5px;color:var(--accent);font-weight:bold"></select>
     </div>
 
     <div style="margin-top:4px">
@@ -111,24 +122,14 @@ input:focus,select:focus,textarea:focus{border-color:#FF0015}
 <!-- MAIN WORKSPACE -->
 <div class="main">
   <div class="top">
-    <span style="font-size:11.5px"><span class="imp">XoloAI Software Company</span> • Complete Master Super-App (PAS-999)</span>
-    <div style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid #FF0015;padding:3px 7px;border-radius:7px">
-      <span class="imp" style="font-size:10.5px">🔑 API Key:</span>
-      <input id="kInp" type="text" autocomplete="off" style="padding:3px 6px;width:125px;font-size:11px;border:none" placeholder="Gemini / OpenAI Key">
-      <button type="button" class="btn-r" style="padding:3px 8px;font-size:10.5px" onclick="saveKey()">Save</button>
-    </div>
-  </div>
+    <span style="font-size:11.5px"><span class="imp">XoloAI</span> • Master Super-App</span>
 
-  <!-- ALWAYS VISIBLE MESSAGE BAR: LEFT (+), CENTER INPUT, RIGHT (MIC, SPEAKER, SEND) -->
-  <input type="file" id="fileUp" accept="image/*,video/*,.pdf,.doc,.docx,.txt,.py,.js,.html" style="display:none" onchange="handleAttach(this)">
-  <div class="dock-wrap">
-    <div id="attachBadge" class="attach-tag">
-      <span id="attachName">📎 File attached</span>
-      <button type="button" onclick="clearAttach()" style="background:none;border:none;color:#FFF;cursor:pointer;font-weight:bold">✕</button>
-    </div>
-    <div class="box">
-      <button type="button" class="plus-btn" onclick="document.getElementById('fileUp').click()" title="Upload Photo, Video or Files">+</button>
-      <input id="mInp" type="text" autocomplete="off" style="flex:1;border:none;background:transparent;font-size:14px;padding:6px" placeholder="यहाँ अपना सवाल लिखें या + से Photo/Video/File भेजें..." onkeydown="if(event.key==='Enter'){replyNow();}">
-      <button type="button" class="icon-btn" onclick="startMic()" title="Voice Input">🎙️</button>
-      <button type="button" class="icon-btn" onclick="speakLast()" title="Speaker (Listen Reply)">🔊</button>
-      <button type="button" class="send-btn" onclick="replyNow()">Send ➤</button>
+    <!-- 1-CLICK THEME SWITCHER -->
+    <button type="button" class="btn-o" onclick="applyTheme('#0E1015','#161922','#090A0E','#00D4FF','rgba(0,212,255,0.35)','#FFFFFF','#A1A1AA','#262B38')">💎 Electric Cyan</button>
+    <button type="button" class="btn-o" onclick="applyTheme('#0B0C10','#14161D','#07080B','#FACC15','rgba(250,204,21,0.35)','#FFFFFF','#A1A1AA','#2A2D3A')">👑 Royal Gold</button>
+    <button type="button" class="btn-o" onclick="applyTheme('#F4F6FA','#FFFFFF','#E9EEF5','#2563EB','rgba(37,99,235,0.25)','#0F172A','#475569','#CBD5E1')">☀️ Clean Light</button>
+
+    <div style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid var(--accent);padding:3px 7px;border-radius:7px">
+      <span class="imp" style="font-size:10.5px">🔑 Key:</span>
+      <input id="kInp" type="text" autocomplete="off" style="padding:3px 6px;width:115px;font-size:11px;border:none" placeholder="API Key">
+      <button type="button" class="btn-r" style="padding:3px 8px;font-size:10.5px" onclick="saveKey()">Save</button>
