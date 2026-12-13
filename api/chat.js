@@ -1,6 +1,3 @@
-import { requireUser, supabaseAdmin } from "../lib/auth.js";
-import { getPlanConfig } from "../src/pricing.js";
-
 const PROVIDERS = [
   {
     name: "groq",
@@ -22,7 +19,24 @@ const PROVIDERS = [
   }
 ];
 
-async function callWithTimeout(provider, messages, maxTokens) {
+async function verifySupabaseUser(authHeader) {
+  const token = (authHeader || "").replace(/^Bearer\s+/i, "").trim();
+  if (!token) return null;
+  const url = process.env.SUPABASE_URL + "/auth/v1/user";
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!process.env.SUPABASE_URL || !key) return null;
+
+  const r = await fetch(url, {
+    headers: {
+      Authorization: "Bearer " + token,
+      apikey: key
+    }
+  });
+  if (!r.ok) return null;
+  return await r.json();
+}
+
+async function callProvider(provider, messages) {
   const apiKey = process.env[provider.keyEnv];
   if (!apiKey) throw new Error(provider.keyEnv + " missing");
 
@@ -39,7 +53,7 @@ async function callWithTimeout(provider, messages, maxTokens) {
       body: JSON.stringify({
         model: provider.model,
         messages: messages,
-        max_tokens: maxTokens,
+        max_tokens: 1500,
         temperature: 0.6
       }),
       signal: controller.signal
@@ -63,46 +77,19 @@ export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   try {
-    const user = await requireUser(req);
-    if (!user) return res.status(401).json({ error: "Login required" });
-
-    const { data: sub } = await supabaseAdmin
-      .from("subscriptions")
-      .select("plan, status")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    const activePlan = sub && sub.status === "active" ? sub.plan : "trial";
-    const plan = getPlanConfig(activePlan);
-    const today = new Date().toISOString().slice(0, 10);
-
-    const { data: usage } = await supabaseAdmin
-      .from("daily_usage")
-      .select("count")
-      .eq("user_id", user.id)
-      .eq("day", today)
-      .maybeSingle();
-
-    const used = (usage && usage.count) || 0;
-    if (used >= plan.dailyMessages) {
-      return res.status(429).json({ error: "Daily limit reached (" + plan.dailyMessages + "). Upgrade plan." });
-    }
+    const user = await verifySupabaseUser(req.headers.authorization);
+    if (!user || !user.id) return res.status(401).json({ error: "Session expired — ek baar Logout karke dubara login karein." });
 
     const messages = Array.isArray(req.body && req.body.messages) ? req.body.messages.slice(-12) : [];
     const errors = [];
 
     for (const p of PROVIDERS) {
       try {
-        const result = await callWithTimeout(p, messages, plan.maxTokens);
-        await supabaseAdmin
-          .from("daily_usage")
-          .upsert({ user_id: user.id, day: today, count: used + 1 }, { onConflict: "user_id,day" });
-
+        const result = await callProvider(p, messages);
         return res.status(200).json({
           reply: result.reply,
           engine: result.engine,
-          plan: activePlan,
-          remaining: plan.dailyMessages - used - 1
+          plan: "trial"
         });
       } catch (err) {
         errors.push(p.name + ": " + err.message);
