@@ -1,0 +1,34 @@
+:root{--bg:#000;--panel:#0A0A0D;--deep:#121217;--accent:#E0061B;--glow:rgba(224,6,27,.32);--text:#FFF;--muted:#A1A1AA;--border:#24242C}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+html,body{background:var(--bg);color:var(--text);display:flex;height:100dvh;width:100vw;overflow:hidden}
+.side{width:255px;background:var(--panel);border-right:1px solid var(--border);padding:11px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;flex-shrink:0}
+.logo-box{width:46px;height:46px;border-radius:50%;background:#000;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px var(--glow);flex-shrink:0}
+.imp{color:var(--accent);font-weight:800}
+.nav{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12px;margin-top:4px;font-weight:600}
+.nav:hover{background:#16161D;color:#FFF}
+.nav.on{background:rgba(224,6,27,.15);border-color:var(--accent);color:#FFF;font-weight:800}
+.main{flex:1;display:flex;flex-direction:column;padding:10px 16px 52px;gap:9px;min-width:0;height:100dvh;overflow:hidden}
+.top{background:var(--panel);border:1px solid var(--border);padding:7px 12px;border-radius:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex-shrink:0}
+.sec{display:none;flex:1;flex-direction:column;gap:9px;overflow-y:auto;min-height:0}.sec.on{display:flex}
+.chat{flex:1;min-height:0;background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.hero{margin:auto;text-align:center;max-width:500px}
+.hero h1{font-size:24px;font-weight:900;margin-top:10px}
+.hero p{color:var(--muted);font-size:12.5px;margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+.chip{background:var(--deep);border:1px solid var(--border);color:#FFF;padding:6px 12px;border-radius:99px;font-size:11.5px;cursor:pointer}.chip:hover{border-color:var(--accent)}
+.msg{padding:10px 14px;border-radius:13px;max-width:82%;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.u{background:#FFF;color:#000;font-weight:600;align-self:flex-end}
+.a{background:var(--deep);border:1px solid var(--border);color:#FFF;align-self:flex-start}
+.dock{flex-shrink:0;background:var(--panel);border:1.5px solid var(--accent);border-radius:15px;padding:7px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 0 16px var(--glow)}
+.dock input{flex:1;background:transparent;border:none;color:#FFF;font-size:13.5px;padding:6px 8px;outline:none}
+.send-btn{background:var(--accent);color:#FFF;border:none;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:900;cursor:pointer}.send-btn:disabled{opacity:.5}
+input,select{background:var(--deep);border:1px solid var(--border);color:var(--text);padding:6px 9px;border-radius:8px;font-size:12px;outline:none}
+.btn-r{background:var(--accent);color:#FFF;border:none;padding:7px 11px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer}
+.btn-w{background:#FFF;color:#000;border:none;padding:6px 11px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer}
+.btn-o{background:var(--deep);color:#FFF;border:1px solid var(--border);padding:5px 9px;border-radius:8px;font-size:10.5px;font-weight:700;cursor:pointer}.btn-o:hover{border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--border);padding:14px;border-radius:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:8px}
+.fcard{background:var(--deep);border:1px solid var(--border);padding:12px;border-radius:10px;cursor:pointer}.fcard:hover{border-color:var(--accent)}
+.pcard{background:var(--deep);border:1px solid var(--border);padding:14px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.pcard.hot{border:1.5px solid var(--accent);box-shadow:0 0 16px var(--glow)}
+@media(max-width:780px){.side{display:none}}
