@@ -3,144 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XoloAI — All-in-One AI Platform</title>
+<title>XoloAI — Official AI Platform</title>
 <script src="https://jsdelivr.net"></script>
 <style>
-:root{
-  --bg:#0E1015;
-  --panel:#161922;
-  --deep:#090A0E;
-  --accent:#00D4FF;
-  --glow:rgba(0,212,255,0.35);
-  --text:#FFFFFF;
-  --muted:#A1A1AA;
-  --border:#262B38;
-}
+:root{--bg:#000000;--panel:#0A0A0D;--deep:#121217;--accent:#FF1E38;--glow:rgba(255,30,56,0.3);--text:#FFFFFF;--muted:#A1A1AA;--border:#24242C}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
 html,body{background:var(--bg);color:var(--text);display:flex;height:100dvh;width:100vw;overflow:hidden}
-.side{width:248px;background:var(--panel);border-right:1px solid var(--border);padding:10px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;flex-shrink:0}
-.logo-circle{width:54px;height:54px;background:#090A0E;border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px var(--glow);flex-shrink:0;padding:5px}
+.side{width:255px;background:var(--panel);border-right:1px solid var(--border);padding:13px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;flex-shrink:0}
+.logo-box{width:50px;height:50px;border-radius:13px;background:#000;border:1.5px solid var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px var(--glow);flex-shrink:0}
 .imp{color:var(--accent);font-weight:800}
-.nav{width:100%;text-align:left;background:var(--deep);border:1px solid var(--border);color:var(--muted);padding:6px 9px;border-radius:8px;cursor:pointer;font-size:11.5px;margin-top:3.5px;font-weight:600;display:flex;align-items:center;gap:7px;transition:0.15s}
-.nav:hover,.nav.on{border-color:var(--accent);background:rgba(0,212,255,0.1);color:var(--text);font-weight:800}
-
-.main{flex:1;display:flex;flex-direction:column;padding:10px 16px 26px 16px;gap:9px;min-width:0;background:var(--bg);height:100dvh;overflow:hidden}
-.top{background:var(--panel);border:1px solid var(--border);padding:6px 11px;border-radius:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex-shrink:0}
-.sec{display:none;flex:1;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}.sec.on{display:flex}
-.chat{flex:1;min-height:0;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{padding:10px 14px;border-radius:13px;max-width:85%;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.u{background:rgba(0,212,255,0.14);border:1.5px solid var(--accent);color:var(--text);align-self:flex-end}
-.a{background:var(--deep);border:1px solid var(--border);color:var(--text);align-self:flex-start}
-
-.dock-wrap{flex-shrink:0;display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
-.box{background:var(--panel);border:2px solid var(--accent);border-radius:26px;padding:7px 11px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 24px var(--glow)}
-.plus-btn{width:36px;height:36px;border-radius:50%;background:var(--deep);border:1.5px solid var(--accent);color:var(--accent);font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.plus-btn:hover{background:var(--accent);color:#090A0E}
-.send-btn{background:var(--accent);color:#090A0E;border:none;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 0 12px var(--glow)}
-.send-btn:disabled{opacity:0.5;cursor:not-allowed}
-
-input,select,textarea{background:var(--deep);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;font-size:13px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.btn-r{background:var(--accent);color:#090A0E;border:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
-.btn-o{background:var(--deep);color:var(--accent);border:1px solid var(--accent);padding:5px 9px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer;white-space:nowrap}
-.card{background:var(--panel);border:1px solid var(--border);padding:12px;border-radius:11px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
-.fcard{background:var(--deep);border:1px solid var(--border);padding:10px;border-radius:9px;cursor:pointer}.fcard:hover{border-color:var(--accent)}
-#dmModal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
-@media(max-width:760px){.side{display:none}}
+.nav{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 10px;border-radius:9px;cursor:pointer;font-size:12.5px;margin-top:4px;font-weight:600}
+.nav:hover{background:#16161D;color:#FFF}
+.nav.on{background:rgba(255,30,56,0.14);border-color:var(--accent);color:#FFF;font-weight:800}
+.main{flex:1;display:flex;flex-direction:column;padding:12px 16px 18px;gap:10px;min-width:0;height:100dvh;overflow:hidden}
+.top{background:var(--panel);border:1px solid var(--border);padding:8px 13px;border-radius:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.sec{display:none;flex:1;flex-direction:column;gap:10px;overflow-y:auto;min-height:0}.sec.on{display:flex}
+.chat{flex:1;min-height:0;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:11px}
+.hero{margin:auto;text-align:center;max-width:520px}
+.hero h1{font-size:25px;font-weight:900;margin-top:10px}
+.hero p{color:var(--muted);font-size:13px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:13px}
+.chip{background:var(--deep);border:1px solid var(--border);color:#FFF;padding:7px 12px;border-radius:99px;font-size:12px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.msg{padding:11px 14px;border-radius:14px;max-width:82%;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.u{background:#FFF;color:#000;font-weight:600;align-self:flex-end}
+.a{background:var(--deep);border:1px solid var(--border);color:#FFF;align-self:flex-start}
+.dock{flex-shrink:0;background:var(--panel);border:1.5px solid var(--accent);border-radius:16px;padding:8px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 0 18px var(--glow)}
+.dock input{flex:1;background:transparent;border:none;color:#FFF;font-size:14px;padding:6px 8px;outline:none}
+.send-btn{background:var(--accent);color:#FFF;border:none;padding:10px 18px;border-radius:11px;font-size:13px;font-weight:900;cursor:pointer}
+.send-btn:disabled{opacity:0.5}
+input,select{background:var(--deep);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:12.5px;outline:none}
+.btn-r{background:var(--accent);color:#FFF;border:none;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer}
+.btn-w{background:#FFF;color:#000;border:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer}
+.btn-o{background:var(--deep);color:#FFF;border:1px solid var(--border);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.btn-o:hover{border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin-top:8px}
+.fcard{background:var(--deep);border:1px solid var(--border);padding:13px;border-radius:11px;cursor:pointer}
+.fcard:hover{border-color:var(--accent)}
+.pcard{background:var(--deep);border:1px solid var(--border);padding:15px;border-radius:13px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.pcard.hot{border:1.5px solid var(--accent);box-shadow:0 0 18px var(--glow)}
+@media(max-width:780px){.side{display:none}}
 </style>
 </head>
 <body>
 
-<div id="dmModal">
-  <div class="card" style="width:100%;max-width:400px;border:1.5px solid var(--accent)">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="imp">XoloConnect DM</span>
-      <button onclick="document.getElementById('dmModal').style.display='none'" style="background:none;border:none;color:var(--accent);font-size:17px;cursor:pointer">✕</button>
-    </div>
-    <div id="dmLog" style="height:120px;overflow-y:auto;background:var(--deep);border:1px solid var(--border);border-radius:8px;padding:8px;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12px">
-      <div class="msg a">XoloAI Assistant ready.</div>
-    </div>
-    <div style="display:flex;gap:6px;margin-top:8px">
-      <input id="dmInp" style="flex:1" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendDm()">
-      <button class="btn-r" onclick="sendDm()">Send</button>
-    </div>
-  </div>
-</div>
-
-<!-- LEFT SIDEBAR -->
-<div class="side">
+<aside class="side">
   <div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <div class="logo-circle">
-        <svg id="xoloLogoSvg" width="40" height="40" viewBox="150 80 700 780">
-          <polygon points="275,725 486,426 720,145 510,444" fill="#FF1E38"/>
-          <polygon points="355,282 448,282 528,362 511,385 436,310 408,310 484,386 467,409 355,282" fill="#FF1E38"/>
-          <polygon points="641,588 548,588 468,508 485,485 560,560 588,560 512,484 529,461 641,588" fill="#FF1E38"/>
+    <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+      <div class="logo-box">
+        <svg width="38" height="38" viewBox="0 0 512 512" fill="none">
+          <polygon points="418,74 274,264 252,248 418,74" fill="#FF1E38"/>
+          <polygon points="94,438 238,248 260,264 94,438" fill="#FF1E38"/>
+          <path d="M148 164 H238 L294 220 L272 242 L224 194 H198 L256 252 L234 274 L148 164 Z" fill="#FF1E38"/>
+          <path d="M364 348 H274 L218 292 L240 270 L288 318 H314 L256 260 L278 238 L364 348 Z" fill="#FF1E38"/>
         </svg>
       </div>
       <div>
-        <div style="font-size:17.5px;font-weight:900">Xolo<span class="imp">AI</span></div>
-        <div style="font-size:9.5px;color:var(--accent);font-weight:800">Ansharma Seth</div>
-        <div id="sidePlan" style="font-size:9.5px;color:#4ade80">● Free: 15 msgs/day</div>
+        <div style="font-size:18px;font-weight:900">Xolo<span class="imp">AI</span></div>
+        <div id="sidePlan" style="font-size:11px;color:var(--muted);margin-top:2px">● 1-Month Free Trial</div>
       </div>
     </div>
 
-    <button type="button" class="btn-o" style="width:100%;margin-top:6px;padding:4px;font-size:10px" onclick="downloadFullLogoPng()">Download PNG Logo</button>
-
-    <div style="margin-top:5px">
-      <select id="modelSelect" style="width:100%;padding:5px;font-size:10.5px;color:var(--accent);font-weight:bold"></select>
+    <div style="margin-top:10px">
+      <select id="modelSelect" style="width:100%;font-weight:700"></select>
     </div>
 
-    <div style="margin-top:4px">
-      <button class="nav on" onclick="openSec('chat',this)">Smart Chat</button>
-      <button class="nav" onclick="openSec('studio',this)">Prompt Studio</button>
-      <button class="nav" onclick="openSec('code',this)">Coding IDE</button>
-      <button class="nav" onclick="openSec('biz',this)">Business & Plans</button>
-      <button class="nav" onclick="openSec('agents',this)">Workflow Presets</button>
+    <div style="margin-top:10px">
+      <button class="nav on" onclick="openSec('chat',this)">AI Command Chat</button>
+      <button class="nav" onclick="openSec('studio',this)">Prompt & Script Studio</button>
+      <button class="nav" onclick="openSec('code',this)">Coding Lab</button>
+      <button class="nav" onclick="openSec('biz',this)">Shop & Business Ops</button>
       <button class="nav" onclick="openSec('models',this)">16 AI Modes</button>
-      <button class="nav" onclick="openSec('pay',this)">Billing & Upgrade</button>
-      <button class="nav" onclick="openSec('map',this)">3D Map & Floor</button>
-      <button class="nav" onclick="openSec('mart',this)">Shop Automation</button>
-      <button class="nav" onclick="openSec('social',this)">XoloConnect</button>
+      <button class="nav" onclick="openSec('pay',this)">Subscription Plans</button>
     </div>
   </div>
 
-  <div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
-    <button type="button" onclick="startUpgrade()" class="btn-r" style="width:100%;padding:6px;font-size:10.5px">Upgrade Pro · ₹499/mo</button>
-    <button type="button" onclick="clearChat()" class="btn-o" style="width:100%;padding:6px;font-size:10.5px">New Chat</button>
+  <div style="display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--border)">
+    <button type="button" onclick="openSec('pay')" class="btn-r" style="width:100%">View Plans ($199–$999)</button>
+    <button type="button" onclick="clearChat()" class="btn-o" style="width:100%">New Session</button>
   </div>
-</div>
+</aside>
 
-<!-- MAIN WORKSPACE -->
-<div class="main">
-  <div class="top">
-    <span style="font-size:11.5px"><span class="imp">XoloAI</span> • Super-App</span>
+<main class="main">
+  <header class="top">
+    <span style="font-size:13px;font-weight:900">Xolo<span class="imp">AI</span></span>
+    <button type="button" class="btn-o" onclick="applyTheme('#000000','#0A0A0D','#121217','#FF1E38','rgba(255,30,56,0.3)','#FFFFFF','#A1A1AA','#24242C')">Black + Red</button>
+    <button type="button" class="btn-o" onclick="applyTheme('#000000','#0B0B0B','#161616','#FFFFFF','rgba(255,255,255,0.2)','#FFFFFF','#A1A1AA','#27272A')">Black + White</button>
+    <button type="button" class="btn-o" onclick="applyTheme('#FFFFFF','#F8FAFC','#F1F5F9','#FF1E38','rgba(255,30,56,0.2)','#09090B','#52525B','#E4E4E7')">White + Red</button>
 
-    <button type="button" class="btn-o" onclick="applyTheme('#0E1015','#161922','#090A0E','#00D4FF','rgba(0,212,255,0.35)','#FFFFFF','#A1A1AA','#262B38')">Cyan</button>
-    <button type="button" class="btn-o" onclick="applyTheme('#0B0C10','#14161D','#07080B','#FACC15','rgba(250,204,21,0.35)','#FFFFFF','#A1A1AA','#2A2D3A')">Gold</button>
-    <button type="button" class="btn-o" onclick="applyTheme('#F4F6FA','#FFFFFF','#E9EEF5','#2563EB','rgba(37,99,235,0.25)','#0F172A','#475569','#CBD5E1')">Light</button>
-
-    <div style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid var(--accent);padding:3px 7px;border-radius:7px;flex-wrap:wrap">
-      <span id="authState" class="imp" style="font-size:10.5px">Login:</span>
-      <input id="emailInp" type="email" autocomplete="email" style="padding:3px 6px;width:155px;font-size:11px;border:none" placeholder="Enter your email">
-      <button id="loginBtn" type="button" class="btn-r" style="padding:3px 8px;font-size:10.5px" onclick="sendMagicLink()">Send Link</button>
-      <button id="logoutBtn" type="button" class="btn-o" style="padding:3px 7px;font-size:10px;display:none" onclick="logoutUser()">Logout</button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+      <span id="authState" style="font-size:11.5px;color:var(--muted);font-weight:700">Account:</span>
+      <input id="emailInp" type="email" placeholder="Enter your email" style="width:170px">
+      <button id="loginBtn" type="button" class="btn-w" onclick="sendMagicLink()">Send Login Link</button>
+      <button id="logoutBtn" type="button" class="btn-o" style="display:none" onclick="logoutUser()">Logout</button>
     </div>
-  </div>
+  </header>
 
-  <!-- CHAT SECTION -->
-  <div id="sec-chat" class="sec on">
+  <section id="sec-chat" class="sec on">
     <div id="chatBox" class="chat">
-      <div class="msg a">Welcome to XoloAI. Upar apna email daal kar login link bhejein, phir neeche koi bhi sawal likhein.</div>
+      <div id="heroBox" class="hero">
+        <svg width="74" height="74" viewBox="0 0 512 512" fill="none">
+          <polygon points="418,74 274,264 252,248 418,74" fill="#FF1E38"/>
+          <polygon points="94,438 238,248 260,264 94,438" fill="#FF1E38"/>
+          <path d="M148 164 H238 L294 220 L272 242 L224 194 H198 L256 252 L234 274 L148 164 Z" fill="#FF1E38"/>
+          <path d="M364 348 H274 L218 292 L240 270 L288 318 H314 L256 260 L278 238 L364 348 Z" fill="#FF1E38"/>
+        </svg>
+        <h1>Welcome to <span class="imp">XoloAI</span></h1>
+        <p>1-Month Free Trial active on signup. Login karke chat, coding, aur business workflows shuru karein.</p>
+        <div class="chips">
+          <div class="chip" onclick="usePrompt('Write a 30-second Instagram Reel script for: ')">Reel Script</div>
+          <div class="chip" onclick="usePrompt('Build a landing page in HTML and CSS for: ')">Website Code</div>
+          <div class="chip" onclick="usePrompt('Create a 30-day sales plan for: ')">Sales Plan</div>
+          <div class="chip" onclick="usePrompt('Write a polite Hinglish payment reminder for: ')">Shop Reminder</div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- PROMPT STUDIO -->
-  <div id="sec-studio" class="sec">
+  <section id="sec-studio" class="sec">
     <div class="card">
-      <div class="imp">Prompt Generator</div>
-      <div style="font-size:12px;color:var(--muted);margin:4px 0 8px">Ek topic likhein — XoloAI ready-to-use image, video script, ya ad prompt banayega.</div>
+      <div class="imp">Prompt & Script Studio</div>
       <div class="grid">
-        <div class="fcard" onclick="usePrompt('Write a detailed cinematic video script and shot list for: ')">Video Script Generator</div>
-        <div class="fcard" onclick="usePrompt('Generate 5 high-converting image generation prompts for: ')">Image Prompt Builder</div>
+        <div class="fcard" onclick="usePrompt('Write a scene-by-scene video script for: ')">Video Script Generator</div>
+        <div class="fcard" onclick="usePrompt('Generate 5 detailed image prompts for: ')">Image Prompt Builder</div>
+        <div class="fcard" onclick="usePrompt('Write high-converting ad copy for: ')">Ad Copy Generator</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-code" class="sec">
+    <div class="card">
+      <div class="imp">Coding Lab</div>
+      <div class="grid">
+        <div class="fcard" onclick="usePrompt('Build a single-file responsive website for: ')">Website Builder</div>
+        <div class="fcard" onclick="usePrompt('Debug and fix this code:\n')">Bug Fixer</div>
+        <div class="fcard" onclick="usePrompt('Write a serverless Node.js API for: ')">API Builder</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-biz" class="sec">
+    <div class="card">
+      <div class="imp">Shop & Business Ops</div>
+      <div class="grid">
