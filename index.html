@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XoloAI Software Company — Complete Master Super-App (PAS-999)</title>
+<title>XoloAI — All-in-One AI Platform</title>
+<script src="https://jsdelivr.net"></script>
 <style>
 :root{
   --bg:#0E1015;
@@ -23,8 +24,7 @@ html,body{background:var(--bg);color:var(--text);display:flex;height:100dvh;widt
 .nav{width:100%;text-align:left;background:var(--deep);border:1px solid var(--border);color:var(--muted);padding:6px 9px;border-radius:8px;cursor:pointer;font-size:11.5px;margin-top:3.5px;font-weight:600;display:flex;align-items:center;gap:7px;transition:0.15s}
 .nav:hover,.nav.on{border-color:var(--accent);background:rgba(0,212,255,0.1);color:var(--text);font-weight:800}
 
-/* MAIN AREA WITH EXTRA BOTTOM CLEARANCE (32px) SO TYPING BOX SITS WELL ABOVE TASKBAR */
-.main{flex:1;display:flex;flex-direction:column;padding:10px 16px 32px 16px;gap:9px;min-width:0;background:var(--bg);height:100dvh;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;padding:10px 16px 26px 16px;gap:9px;min-width:0;background:var(--bg);height:100dvh;overflow:hidden}
 .top{background:var(--panel);border:1px solid var(--border);padding:6px 11px;border-radius:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex-shrink:0}
 .sec{display:none;flex:1;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}.sec.on{display:flex}
 .chat{flex:1;min-height:0;background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
@@ -32,20 +32,16 @@ html,body{background:var(--bg);color:var(--text);display:flex;height:100dvh;widt
 .u{background:rgba(0,212,255,0.14);border:1.5px solid var(--accent);color:var(--text);align-self:flex-end}
 .a{background:var(--deep);border:1px solid var(--border);color:var(--text);align-self:flex-start}
 
-/* ELEVATED BOTTOM MESSAGE BAR (LIFTED ABOVE TASKBAR) */
-.dock-wrap{flex-shrink:0;display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
-.attach-tag{display:none;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--accent);color:var(--accent);font-size:11px;padding:3px 9px;border-radius:7px;width:fit-content}
+.dock-wrap{flex-shrink:0;display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
 .box{background:var(--panel);border:2px solid var(--accent);border-radius:26px;padding:7px 11px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 24px var(--glow)}
-.plus-btn{width:36px;height:36px;border-radius:50%;background:var(--deep);border:1.5px solid var(--accent);color:var(--accent);font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.plus-btn{width:36px;height:36px;border-radius:50%;background:var(--deep);border:1.5px solid var(--accent);color:var(--accent);font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .plus-btn:hover{background:var(--accent);color:#090A0E}
-.icon-btn{width:34px;height:34px;border-radius:50%;background:var(--deep);border:1px solid var(--border);color:var(--accent);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.icon-btn:hover{border-color:var(--accent)}
 .send-btn{background:var(--accent);color:#090A0E;border:none;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 0 12px var(--glow)}
-.send-btn:hover{filter:brightness(1.12)}
+.send-btn:disabled{opacity:0.5;cursor:not-allowed}
 
 input,select,textarea{background:var(--deep);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;font-size:13px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
-.btn-r{background:var(--accent);color:#090A0E;border:none;padding:8px 13px;border-radius:8px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+.btn-r{background:var(--accent);color:#090A0E;border:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap}
 .btn-o{background:var(--deep);color:var(--accent);border:1px solid var(--accent);padding:5px 9px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .card{background:var(--panel);border:1px solid var(--border);padding:12px;border-radius:11px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}
@@ -59,11 +55,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 <div id="dmModal">
   <div class="card" style="width:100%;max-width:400px;border:1.5px solid var(--accent)">
     <div style="display:flex;justify-content:space-between;align-items:center">
-      <span class="imp">✉️ XoloConnect Encrypted DM</span>
+      <span class="imp">XoloConnect DM</span>
       <button onclick="document.getElementById('dmModal').style.display='none'" style="background:none;border:none;color:var(--accent);font-size:17px;cursor:pointer">✕</button>
     </div>
     <div id="dmLog" style="height:120px;overflow-y:auto;background:var(--deep);border:1px solid var(--border);border-radius:8px;padding:8px;margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:12px">
-      <div class="msg a">Connected on XoloAI Secure Network ✔️</div>
+      <div class="msg a">XoloAI Assistant ready.</div>
     </div>
     <div style="display:flex;gap:6px;margin-top:8px">
       <input id="dmInp" style="flex:1" placeholder="Type message..." onkeydown="if(event.key==='Enter')sendDm()">
@@ -76,60 +72,75 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 <div class="side">
   <div>
     <div style="display:flex;align-items:center;gap:8px">
-      <!-- FULL-SIZE UNCUT LOGO WITH SAFE MARGIN -->
       <div class="logo-circle">
-        <svg width="40" height="40" viewBox="150 80 700 780">
+        <svg id="xoloLogoSvg" width="40" height="40" viewBox="150 80 700 780">
           <polygon points="275,725 486,426 720,145 510,444" fill="#FF1E38"/>
           <polygon points="355,282 448,282 528,362 511,385 436,310 408,310 484,386 467,409 355,282" fill="#FF1E38"/>
           <polygon points="641,588 548,588 468,508 485,485 560,560 588,560 512,484 529,461 641,588" fill="#FF1E38"/>
         </svg>
       </div>
       <div>
-        <div style="font-size:17.5px;font-weight:900">Xolo<span class="imp">AI</span> <span style="background:var(--accent);color:#090A0E;font-size:9px;padding:2px 5px;border-radius:4px;font-weight:900">150+</span></div>
-        <div style="font-size:9.5px;color:var(--accent);font-weight:800">King of Hindustan • Ansharma Seth</div>
-        <div style="font-size:9.5px;color:#4ade80">● 30 Days Free Trial</div>
+        <div style="font-size:17.5px;font-weight:900">Xolo<span class="imp">AI</span></div>
+        <div style="font-size:9.5px;color:var(--accent);font-weight:800">Ansharma Seth</div>
+        <div id="sidePlan" style="font-size:9.5px;color:#4ade80">● Free: 15 msgs/day</div>
       </div>
     </div>
 
-    <button type="button" class="btn-o" style="width:100%;margin-top:6px;padding:4px;font-size:10px" onclick="downloadFullLogoPng()">⬇️ Download Full Uncut PNG Logo</button>
+    <button type="button" class="btn-o" style="width:100%;margin-top:6px;padding:4px;font-size:10px" onclick="downloadFullLogoPng()">Download PNG Logo</button>
 
     <div style="margin-top:5px">
       <select id="modelSelect" style="width:100%;padding:5px;font-size:10.5px;color:var(--accent);font-weight:bold"></select>
     </div>
 
     <div style="margin-top:4px">
-      <button class="nav on" onclick="openSec('chat',this)">💬 Smart Chat & Siri</button>
-      <button class="nav" onclick="openSec('studio',this)">🎨 Image, Video & Prompt</button>
-      <button class="nav" onclick="openSec('code',this)">💻 Full-Stack Coding IDE</button>
-      <button class="nav" onclick="openSec('biz',this)">💼 Business & Valuation</button>
-      <button class="nav" onclick="openSec('agents',this)">🤖 6 XoloAI Agents</button>
-      <button class="nav" onclick="openSec('models',this)">🔮 16 AI Models</button>
-      <button class="nav" onclick="openSec('pay',this)">💳 XoloAI Super Pay</button>
-      <button class="nav" onclick="openSec('map',this)">🗺️ 3D International Map</button>
-      <button class="nav" onclick="openSec('mart',this)">🛒 XoloAI Mart & Store</button>
-      <button class="nav" onclick="openSec('social',this)">📱 XoloSocial (Max 5)</button>
-      <button class="nav" onclick="openSec('health',this)">🏥 Healthcare AI</button>
-      <button class="nav" onclick="openSec('apps',this)">🇮🇳 10+ Apps & A1–A12</button>
+      <button class="nav on" onclick="openSec('chat',this)">Smart Chat</button>
+      <button class="nav" onclick="openSec('studio',this)">Prompt Studio</button>
+      <button class="nav" onclick="openSec('code',this)">Coding IDE</button>
+      <button class="nav" onclick="openSec('biz',this)">Business & Plans</button>
+      <button class="nav" onclick="openSec('agents',this)">Workflow Presets</button>
+      <button class="nav" onclick="openSec('models',this)">16 AI Modes</button>
+      <button class="nav" onclick="openSec('pay',this)">Billing & Upgrade</button>
+      <button class="nav" onclick="openSec('map',this)">3D Map & Floor</button>
+      <button class="nav" onclick="openSec('mart',this)">Shop Automation</button>
+      <button class="nav" onclick="openSec('social',this)">XoloConnect</button>
     </div>
   </div>
 
   <div style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
-    <button onclick="openSec('pay')" class="btn-r" style="width:100%;padding:6px;font-size:10.5px">🌐 Global Pay (0% Fee)</button>
-    <button onclick="openSec('biz')" class="btn-o" style="width:100%;padding:6px;font-size:10.5px">👑 Plans ($80–$500)</button>
+    <button type="button" onclick="startUpgrade()" class="btn-r" style="width:100%;padding:6px;font-size:10.5px">Upgrade Pro · ₹499/mo</button>
+    <button type="button" onclick="clearChat()" class="btn-o" style="width:100%;padding:6px;font-size:10.5px">New Chat</button>
   </div>
 </div>
 
 <!-- MAIN WORKSPACE -->
 <div class="main">
   <div class="top">
-    <span style="font-size:11.5px"><span class="imp">XoloAI</span> • Master Super-App</span>
+    <span style="font-size:11.5px"><span class="imp">XoloAI</span> • Super-App</span>
 
-    <!-- 1-CLICK THEME SWITCHER -->
-    <button type="button" class="btn-o" onclick="applyTheme('#0E1015','#161922','#090A0E','#00D4FF','rgba(0,212,255,0.35)','#FFFFFF','#A1A1AA','#262B38')">💎 Electric Cyan</button>
-    <button type="button" class="btn-o" onclick="applyTheme('#0B0C10','#14161D','#07080B','#FACC15','rgba(250,204,21,0.35)','#FFFFFF','#A1A1AA','#2A2D3A')">👑 Royal Gold</button>
-    <button type="button" class="btn-o" onclick="applyTheme('#F4F6FA','#FFFFFF','#E9EEF5','#2563EB','rgba(37,99,235,0.25)','#0F172A','#475569','#CBD5E1')">☀️ Clean Light</button>
+    <button type="button" class="btn-o" onclick="applyTheme('#0E1015','#161922','#090A0E','#00D4FF','rgba(0,212,255,0.35)','#FFFFFF','#A1A1AA','#262B38')">Cyan</button>
+    <button type="button" class="btn-o" onclick="applyTheme('#0B0C10','#14161D','#07080B','#FACC15','rgba(250,204,21,0.35)','#FFFFFF','#A1A1AA','#2A2D3A')">Gold</button>
+    <button type="button" class="btn-o" onclick="applyTheme('#F4F6FA','#FFFFFF','#E9EEF5','#2563EB','rgba(37,99,235,0.25)','#0F172A','#475569','#CBD5E1')">Light</button>
 
-    <div style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid var(--accent);padding:3px 7px;border-radius:7px">
-      <span class="imp" style="font-size:10.5px">🔑 Key:</span>
-      <input id="kInp" type="text" autocomplete="off" style="padding:3px 6px;width:115px;font-size:11px;border:none" placeholder="API Key">
-      <button type="button" class="btn-r" style="padding:3px 8px;font-size:10.5px" onclick="saveKey()">Save</button>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px solid var(--accent);padding:3px 7px;border-radius:7px;flex-wrap:wrap">
+      <span id="authState" class="imp" style="font-size:10.5px">Login:</span>
+      <input id="emailInp" type="email" autocomplete="email" style="padding:3px 6px;width:155px;font-size:11px;border:none" placeholder="Enter your email">
+      <button id="loginBtn" type="button" class="btn-r" style="padding:3px 8px;font-size:10.5px" onclick="sendMagicLink()">Send Link</button>
+      <button id="logoutBtn" type="button" class="btn-o" style="padding:3px 7px;font-size:10px;display:none" onclick="logoutUser()">Logout</button>
+    </div>
+  </div>
+
+  <!-- CHAT SECTION -->
+  <div id="sec-chat" class="sec on">
+    <div id="chatBox" class="chat">
+      <div class="msg a">Welcome to XoloAI. Upar apna email daal kar login link bhejein, phir neeche koi bhi sawal likhein.</div>
+    </div>
+  </div>
+
+  <!-- PROMPT STUDIO -->
+  <div id="sec-studio" class="sec">
+    <div class="card">
+      <div class="imp">Prompt Generator</div>
+      <div style="font-size:12px;color:var(--muted);margin:4px 0 8px">Ek topic likhein — XoloAI ready-to-use image, video script, ya ad prompt banayega.</div>
+      <div class="grid">
+        <div class="fcard" onclick="usePrompt('Write a detailed cinematic video script and shot list for: ')">Video Script Generator</div>
+        <div class="fcard" onclick="usePrompt('Generate 5 high-converting image generation prompts for: ')">Image Prompt Builder</div>
