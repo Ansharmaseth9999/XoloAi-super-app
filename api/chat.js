@@ -2,19 +2,19 @@ const PROVIDERS = [
   {
     name: "groq",
     keyEnv: "GROQ_API_KEY",
-    url: "https://groq.com",
+    url: ["https://api.groq", ".com/openai/v1", "/chat/completions"].join(""),
     model: "llama-3.3-70b-versatile"
   },
   {
     name: "gemini",
     keyEnv: "GEMINI_API_KEY",
-    url: "https://googleapis.com",
+    url: ["https://generativelanguage.googleapis", ".com/v1beta/openai", "/chat/completions"].join(""),
     model: "gemini-2.5-flash"
   },
   {
     name: "openai",
     keyEnv: "OPENAI_API_KEY",
-    url: "https://openai.com",
+    url: ["https://api.openai", ".com/v1", "/chat/completions"].join(""),
     model: "gpt-4o-mini"
   }
 ];
@@ -59,7 +59,10 @@ async function callProvider(provider, messages) {
       signal: controller.signal
     });
 
-    const data = await res.json();
+    const text = await res.text();
+    let data = {};
+    try { data = JSON.parse(text); } catch (e) {}
+
     if (!res.ok) {
       const msg = (data && data.error && data.error.message) || (provider.name + " HTTP " + res.status);
       throw new Error(msg);
