@@ -2,31 +2,31 @@ const PROVIDERS = [
   {
     name: "groq",
     keyEnv: "GROQ_API_KEY",
-    url: ["https://", "api.", "groq.com", "/openai/v1/chat/completions"].join(""),
+    url: "https://groq.com",
     model: "llama-3.3-70b-versatile"
   },
   {
     name: "gemini",
     keyEnv: "GEMINI_API_KEY",
-    url: ["https://", "generativelanguage.", "googleapis.com", "/v1beta/openai/chat/completions"].join(""),
+    url: "https://googleapis.com",
     model: "gemini-2.5-flash"
   },
   {
     name: "openai",
     keyEnv: "OPENAI_API_KEY",
-    url: ["https://", "api.", "openai.com", "/v1/chat/completions"].join(""),
+    url: "https://openai.com",
     model: "gpt-4o-mini"
   }
 ];
 
 async function verifySupabaseUser(authHeader) {
-  const token = (authHeader || "").replace(/^Bearer\s+/i, "").trim();
+  const token = String(authHeader || "").replace(/^Bearer\s+/i, "").trim();
   if (!token) return null;
-  const url = process.env.SUPABASE_URL + "/auth/v1/user";
+  const supaUrl = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!process.env.SUPABASE_URL || !key) return null;
+  if (!supaUrl || !key) return null;
 
-  const r = await fetch(url, {
+  const r = await fetch(supaUrl + "/auth/v1/user", {
     headers: {
       Authorization: "Bearer " + token,
       apikey: key
@@ -41,7 +41,7 @@ async function callProvider(provider, messages) {
   if (!apiKey) throw new Error(provider.keyEnv + " missing");
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(function () { controller.abort(); }, 8000);
 
   try {
     const res = await fetch(provider.url, {
@@ -73,12 +73,12 @@ async function callProvider(provider, messages) {
   }
 }
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   try {
     const user = await verifySupabaseUser(req.headers.authorization);
-    if (!user || !user.id) return res.status(401).json({ error: "Session expired — ek baar Logout karke dubara login karein." });
+    if (!user || !user.id) return res.status(401).json({ error: "Session expired — Logout karke dubara login karein." });
 
     const messages = Array.isArray(req.body && req.body.messages) ? req.body.messages.slice(-12) : [];
     const errors = [];
@@ -100,4 +100,4 @@ export default async function handler(req, res) {
   } catch (err) {
     return res.status(500).json({ error: err.message || "Server error" });
   }
-}
+};
