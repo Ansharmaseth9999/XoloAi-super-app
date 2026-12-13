@@ -1,8 +1,1 @@
-{
-  "$schema": "https://vercel.sh",
-  "functions": {
-    "api/*/.js": {
-      "maxDuration": 30
-    }
-  }
-}
+{}
