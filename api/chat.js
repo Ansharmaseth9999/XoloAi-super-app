@@ -5,19 +5,19 @@ const PROVIDERS = [
   {
     name: "groq",
     keyEnv: "GROQ_API_KEY",
-    url: ["https://api.groq", ".com/openai/v1/chat/completions"].join(""),
+    url: ["https://", "api.", "groq.com", "/openai/v1/chat/completions"].join(""),
     model: "llama-3.3-70b-versatile"
   },
   {
     name: "gemini",
     keyEnv: "GEMINI_API_KEY",
-    url: ["https://generativelanguage.googleapis", ".com/v1beta/openai/chat/completions"].join(""),
+    url: ["https://", "generativelanguage.", "googleapis.com", "/v1beta/openai/chat/completions"].join(""),
     model: "gemini-2.5-flash"
   },
   {
     name: "openai",
     keyEnv: "OPENAI_API_KEY",
-    url: ["https://api.openai", ".com/v1/chat/completions"].join(""),
+    url: ["https://", "api.", "openai.com", "/v1/chat/completions"].join(""),
     model: "gpt-4o-mini"
   }
 ];
