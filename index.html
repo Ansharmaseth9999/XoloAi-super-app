@@ -103,8 +103,12 @@
     </div>
   </section>
 
-  <form class="dock" onsubmit="event.preventDefault();sendMsg()">
-    <input id="msgInp" type="text" placeholder="Ask XoloAI anything..." autocomplete="off">
+ <form class="dock" onsubmit="event.preventDefault();sendMsg()">
+    <input id="filePick" type="file" style="display:none" onchange="pickFile(this)">
+    <button type="button" class="btn-o" style="border-radius:50%;width:34px;height:34px;font-size:17px;padding:0" title="Attach file" onclick="document.getElementById('filePick').click()">+</button>
+    <input id="msgInp" type="text" placeholder="Ask XoloAI anything or tap Mic..." autocomplete="off">
+    <button type="button" class="btn-o" style="border-radius:50%;width:34px;height:34px;padding:0" title="Siri Voice Input" onclick="startSiriMic()">🎙️</button>
+    <button type="button" class="btn-o" style="border-radius:50%;width:34px;height:34px;padding:0" title="Read Reply Aloud" onclick="speakLastReply()">🔊</button>
     <button id="sendBtn" type="submit" class="send-btn">Send</button>
   </form>
 </main>
