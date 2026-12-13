@@ -1,5 +1,5 @@
 const SUPABASE_URL = ["https://", "douvuamfftchicjdvgjz", ".supabase.co"].join("");
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OI0-Fi1Dniai8LK3zap_Zg_vXurqUkJ";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OIo-Fi1Dnia18LK3zap_Zg_vXurqUk";
 const API_BASE = location.protocol.startsWith("http") ? "" : ["https://", "xoloai-super-app-v2", ".vercel.app"].join("");
 
 const MODES = [
@@ -109,3 +109,40 @@ s.onload = () => {
   refreshAuthUi();
 };
 document.head.appendChild(s);
+let attachedText = "";
+
+function pickFile(inp) {
+  const f = inp.files?.[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    attachedText = String(reader.result || "").slice(0, 6000);
+    addMsg("a", Attached: ${f.name} (ab apna sawal likh kar Send dabao));
+  };
+  reader.readAsText(f);
+}
+
+function startSiriMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return addMsg("a", "Is browser me Mic support nahi hai — Chrome ya Edge use karein.");
+  const rec = new SR();
+  rec.lang = "en-IN";
+  addMsg("a", "Siri Mic ON — boliye...");
+  rec.onresult = (e) => {
+    const said = e.results[0][0].transcript;
+    document.getElementById("msgInp").value = said;
+    sendMsg();
+  };
+  rec.onerror = (e) => addMsg("a", Mic error: ${e.error});
+  rec.start();
+}
+
+function speakLastReply() {
+  if (!("speechSynthesis" in window)) return addMsg("a", "Speaker voice support nahi hai.");
+  window.speechSynthesis.cancel();
+  const lastAi = [...history].reverse().find((m) => m.role === "assistant");
+  if (!lastAi) return addMsg("a", "Pehle koi AI reply aane dein.");
+  const u = new SpeechSynthesisUtterance(lastAi.content);
+  u.lang = "en-IN";
+  window.speechSynthesis.speak(u);
+}
