@@ -1,5 +1,5 @@
 const SUPABASE_URL = ["https://", "douvuamfftchicjdvgjz", ".supabase.co"].join("");
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OI0-Fi1Dniai8LK3zap_Zg_vXurqUkJ";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OIo-Fi1Dnia18LK3zap_Zg_vXurqUk";
 const API_BASE = location.protocol.startsWith("http") ? "" : ["https://", "xoloai-super-app-v2", ".vercel.app"].join("");
 
 const MODES = [
@@ -21,8 +21,13 @@ const MODES = [
   { id: "phantom", name: "Phantom · Minimalist", sys: "You are XoloAI (Phantom). Give the shortest possible correct answer." }
 ];
 
-let sb = null, currentMode = MODES[0], history = [], attachedText = "";
-const modelSelect = document.getElementById("modelSelect"), modesGrid = document.getElementById("modesGrid");
+let sb = null;
+let currentMode = MODES.at(0);
+let history = new Array();
+let attachedText = "";
+
+const modelSelect = document.getElementById("modelSelect");
+const modesGrid = document.getElementById("modesGrid");
 
 MODES.forEach((m) => {
   const opt = document.createElement("option");
@@ -47,7 +52,7 @@ MODES.forEach((m) => {
 modelSelect.addEventListener("change", () => selectMode(modelSelect.value));
 
 function selectMode(id) {
-  currentMode = MODES.find((m) => m.id === id) || MODES[0];
+  currentMode = MODES.find((m) => m.id === id) || MODES.at(0);
   modelSelect.value = currentMode.id;
   addMsg("a", "Switched to " + currentMode.name);
 }
@@ -81,7 +86,7 @@ function addMsg(role, text) {
 }
 
 function clearChat() {
-  history = [];
+  history = new Array();
   attachedText = "";
   document.getElementById("chatBox").innerHTML = "";
   addMsg("a", "New session (" + currentMode.name + ").");
@@ -95,7 +100,7 @@ function usePrompt(prefix) {
 }
 
 function pickFile(inp) {
-  const f = inp.files && inp.files[0];
+  const f = inp.files && inp.files.item(0);
   if (!f) return;
   const reader = new FileReader();
   reader.onload = () => {
@@ -112,7 +117,7 @@ function startSiriMic() {
   rec.lang = "en-IN";
   addMsg("a", "Siri Mic ON — boliye...");
   rec.onresult = (e) => {
-    document.getElementById("msgInp").value = e.results[0][0].transcript;
+    document.getElementById("msgInp").value = e.results.item(0).item(0).transcript;
     sendMsg();
   };
   rec.onerror = (e) => addMsg("a", "Mic error: " + e.error);
