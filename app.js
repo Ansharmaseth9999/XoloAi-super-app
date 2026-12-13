@@ -1,5 +1,5 @@
 const SUPABASE_URL = ["https://", "douvuamfftchicjdvgjz", ".supabase.co"].join("");
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OIo-Fi1Dnia18LK3zap_Zg_vXurqUk";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OI0-Fi1Dniai8LK3zap_Zg_vXurqUkJ";
 const API_BASE = location.protocol.startsWith("http") ? "" : ["https://", "xoloai-super-app-v2", ".vercel.app"].join("");
 
 const MODES = [
