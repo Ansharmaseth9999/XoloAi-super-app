@@ -1,3 +1,11 @@
+const XOLO_INFRA = {
+  mode: "cloud-serverless",
+  computeEndpoint: API_BASE + "/api/chat",
+  publishEndpoint: API_BASE + "/api/site",
+  dlpPolicyLevel: "strict-enterprise",
+  enterpriseReady: false
+};
+
 const SUPABASE_URL = ["https://", "douvuamfftchicjdvgjz", ".supabase.co"].join("");
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OI0-Fi1Dniai8LK3zap_Zg_vXurqUkJ";
 const API_BASE = location.protocol.startsWith("http") ? "" : ["https://", "xoloai-super-app-v2", ".vercel.app"].join("");
