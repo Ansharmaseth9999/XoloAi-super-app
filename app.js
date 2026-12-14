@@ -82,7 +82,7 @@ const TOPICS = {
 
 const STORE_KEY = "xolo_chats_v1";
 let sb = null;
-let currentMode = MODES[0];
+let currentMode = MODES.at(0);
 let chats = loadChats();
 let activeChatId = null;
 let attachedText = "";
@@ -90,10 +90,10 @@ let attachedText = "";
 function loadChats() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    const parsed = raw ? JSON.parse(raw) : new Array();
+    return Array.isArray(parsed) ? parsed : new Array();
   } catch (e) {
-    return [];
+    return new Array();
   }
 }
 
@@ -159,7 +159,7 @@ if (modelSelect) {
     modelSelect.appendChild(opt);
   });
   modelSelect.addEventListener("change", () => {
-    currentMode = MODES.find((m) => m.id === modelSelect.value) || MODES[0];
+    currentMode = MODES.find((m) => m.id === modelSelect.value) || MODES.at(0);
     addMsg("a", "Engine switched: " + currentMode.name);
   });
 }
@@ -177,16 +177,15 @@ function openTopic(key, btn) {
     card.className = "fcard";
     const h = document.createElement("div");
     h.className = "imp";
-    h.textContent = pair[0];
+    h.textContent = pair.at(0);
     const p = document.createElement("div");
     p.style.cssText = "font-size:11.5px;color:var(--muted);margin-top:4px";
     p.textContent = "Click to launch in AI workspace →";
     card.appendChild(h);
     card.appendChild(p);
-    card.onclick = () => usePrompt(pair[1]);
+    card.onclick = () => usePrompt(pair.at(1));
     grid.appendChild(card);
   });
 }
 
 function openSec(id, btn) {
-  document.querySelectorAll(".sec").forEach((s) => s.classList.remove("on"));
