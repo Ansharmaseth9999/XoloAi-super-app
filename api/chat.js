@@ -1,33 +1,19 @@
-const PROVIDERS = [
-  {
-    name: "groq",
-    keyEnv: "GROQ_API_KEY",
-    host: "https://groq.com",
-    path: "/openai/v1/chat/completions",
-    model: "llama-3.1-8b-instant"
-  },
-  {
-    name: "gemini",
-    keyEnv: "GEMINI_API_KEY",
-    host: "https://googleapis.com",
-    path: "/v1beta/openai/chat/completions",
-    model: "gemini-2.5-flash"
-  }
-];
+async function callProvider(name, keyEnv, hostName, pathName, model, messages) {
+  const apiKey = (process.env[keyEnv] || "").trim();
+  if (!apiKey) throw new Error(keyEnv + " missing");
 
-async function callProvider(p, messages) {
-  const apiKey = process.env[p.keyEnv];
-  if (!apiKey) throw new Error(p.keyEnv + " missing");
+  const u = new URL("https://example.com");
+  u.hostname = hostName;
+  u.pathname = pathName;
 
-  const fullUrl = "https://" + p.host + p.path;
-  const res = await fetch(fullUrl, {
+  const res = await fetch(u.toString(), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       Authorization: "Bearer " + apiKey
     },
     body: JSON.stringify({
-      model: p.model,
+      model: model,
       messages: messages,
       max_tokens: 2048
     })
@@ -35,7 +21,7 @@ async function callProvider(p, messages) {
 
   const data = await res.json();
   if (!res.ok) {
-    throw new Error((data && data.error && data.error.message) || (p.name + " HTTP " + res.status));
+    throw new Error((data && data.error && data.error.message) || (name + " HTTP " + res.status));
   }
   return data.choices[0].message.content;
 }
@@ -46,13 +32,18 @@ module.exports = async function handler(req, res) {
   const incoming = Array.isArray(req.body && req.body.messages) ? req.body.messages.slice(-12) : [];
   const errors = [];
 
-  for (const p of PROVIDERS) {
-    try {
-      const reply = await callProvider(p, incoming);
-      return res.status(200).json({ reply: reply, engine: p.name, plan: "trial" });
-    } catch (err) {
-      errors.push(p.name + ": " + err.message);
-    }
+  try {
+    const r1 = await callProvider("groq", "GROQ_API_KEY", "https://groq.com", "/openai/v1/chat/completions", "llama-3.1-8b-instant", incoming);
+    return res.status(200).json({ reply: r1, engine: "groq", plan: "trial" });
+  } catch (e1) {
+    errors.push("groq: " + e1.message);
+  }
+
+  try {
+    const r2 = await callProvider("gemini", "GEMINI_API_KEY", "https://googleapis.com", "/v1beta/openai/chat/completions", "gemini-2.5-flash", incoming);
+    return res.status(200).json({ reply: r2, engine: "gemini", plan: "trial" });
+  } catch (e2) {
+    errors.push("gemini: " + e2.message);
   }
 
   return res.status(502).json({ error: "Failed -> " + errors.join(" | ") });
