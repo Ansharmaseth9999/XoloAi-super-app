@@ -32,3 +32,7 @@ input,select{background:var(--deep);border:1px solid var(--border);color:var(--t
 .pcard{background:var(--deep);border:1px solid var(--border);padding:14px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
 .pcard.hot{border:1.5px solid var(--accent);box-shadow:0 0 16px var(--glow)}
 @media(max-width:780px){.side{display:none}}
+html[style*="--bg: #FFF"] .msg.a, html[style*="--bg:#FFF"] .msg.a { color: #09090B !important; }
+html[style*="--bg: #FFF"] .send-btn, html[style*="--bg:#FFF"] .send-btn,
+html[style*="--bg: #FFF"] .btn-w, html[style*="--bg:#FFF"] .btn-w { background: #09090B !important; color: #FFFFFF !important; border-color: #09090B !important; }
+html[style*="--bg: #FFF"] .dock .btn-o, html[style*="--bg:#FFF"] .dock .btn-o { background: #09090B !important; color: #FFFFFF !important; border-color: #09090B !important; }
