@@ -33,7 +33,7 @@ module.exports = async function (req, res) {
   const g = (process.env.GROQ_API_KEY || "").trim();
   if (g) {
     try {
-      const d = await postJson(api.groq.com, "/openai/v1/chat/completions", { Authorization: "Bearer " + g }, { model: "llama-3.1-8b-instant", messages: msgs });
+      const d = await postJson("api.groq.com", "/openai/v1/chat/completions", { Authorization: "Bearer " + g }, { model: "llama-3.1-8b-instant", messages: msgs });
       return res.status(200).json({ reply: d.choices[0].message.content, plan: "trial" });
     } catch (e1) { errs.push("Groq: " + e1.message); }
   }
@@ -42,7 +42,7 @@ module.exports = async function (req, res) {
   if (m) {
     try {
       const prompt = msgs.map((x) => x.role + ": " + x.content).join("\n");
-      const d2 = await postJson(generativelanguage.googleapis.com, "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(m), {}, { contents: [{ parts: [{ text: prompt }] }] });
+      const d2 = await postJson("generativelanguage.googleapis.com", "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(m), {}, { contents: [{ parts: [{ text: prompt }] }] });
       const text = d2.candidates[0].content.parts[0].text;
       return res.status(200).json({ reply: text, plan: "trial" });
     } catch (e2) { errs.push("Gemini: " + e2.message); }
