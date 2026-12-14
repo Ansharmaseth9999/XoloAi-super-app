@@ -42,7 +42,7 @@ module.exports = async function (req, res) {
   if (m) {
     try {
       const prompt = msgs.map((x) => x.role + ": " + x.content).join("\n");
-      const d2 = await postJson("generativelanguage.googleapis.com", "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(m), {}, { contents: [{ parts: [{ text: prompt }] }] });
+      const d2 = await postJson("generativelanguage.googleapis.com", "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(m), {}, { contents: [{ parts: [{ text: prompt }] }] });
       const text = d2.candidates[0].content.parts[0].text;
       return res.status(200).json({ reply: text, plan: "trial" });
     } catch (e2) { errs.push("Gemini: " + e2.message); }
