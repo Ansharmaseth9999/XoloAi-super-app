@@ -66,3 +66,41 @@ sc.onload = async () => {
   if (session && session.user) { document.getElementById("authState").textContent = session.user.email; document.getElementById("emailInp").style.display = "none"; document.getElementById("loginBtn").style.display = "none"; document.getElementById("logoutBtn").style.display = "inline-block"; }
 };
 document.head.appendChild(sc);
+async function generateImageNow() {
+  const inp = document.getElementById("msgInp");
+  const topic = inp.value.trim() || prompt("Kis cheez ki AI Image banani hai?");
+  if (!topic) return;
+  inp.value = "";
+  appendBubble("u", "🎨 Generate Image: " + topic);
+  appendBubble("a", "Generating 8K image...");
+
+  let finalPrompt = topic;
+  try {
+    const res = await fetch(API_BASE + "/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Write ONLY one vivid 25-word English photorealistic image generation prompt for: " + topic }] })
+    });
+    const d = await res.json();
+    if (res.ok && d.reply) finalPrompt = d.reply.replace(/["\n]/g, " ").trim();
+  } catch (e) {}
+
+  const seed = Math.floor(Math.random() * 999999);
+  const imgUrl = "https://pollinations.ai" + encodeURIComponent(finalPrompt) + "?width=1024&height=1024&nologo=true&seed=" + seed;
+  const box = document.getElementById("chatBox");
+  const card = document.createElement("div");
+  card.className = "msg a";
+  card.innerHTML = '<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Prompt: ' + finalPrompt + '</div>' +
+    '<img src="' + imgUrl + '" style="width:100%;max-width:360px;border-radius:10px;border:1px solid var(--border);display:block">' +
+    '<a href="' + imgUrl + '" target="_blank" download="xoloai-image.png" class="btn-r" style="display:inline-block;margin-top:8px;text-decoration:none;font-size:11px">⬇️ Open / Download Full HD</a>';
+  box.appendChild(card);
+  box.scrollTop = box.scrollHeight;
+}
+
+function generateVideoNow() {
+  const inp = document.getElementById("msgInp");
+  const topic = inp.value.trim() || prompt("Kis topic par Video / Reel banani hai?");
+  if (!topic) return;
+  inp.value = "Create a complete 30-second viral video & reel production package for: " + topic + "\nInclude: 1) Scroll-stopping 3-sec Hook, 2) 4 Scene-by-Scene Visual Shots with camera angles, 3) Exact Hindi/English Voiceover script, 4) Background music mood & captions.";
+  sendMsg();
+}
