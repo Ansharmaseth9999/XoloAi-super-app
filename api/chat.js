@@ -34,11 +34,11 @@ module.exports = async function (req, res) {
   const msgs = (req.body && req.body.messages) || [];
   try {
     const g = (process.env.GROQ_API_KEY || "").trim();
-    if (g) return res.status(200).json({ reply: await postJson("https://groq.com", "/openai/v1/chat/completions", g, { model: "llama-3.1-8b-instant", messages: msgs }), plan: "trial" });
+    if (g) return res.status(200).json({ reply: await postJson("api.groq.com", "/openai/v1/chat/completions", g, { model: "llama-3.1-8b-instant", messages: msgs }), plan: "trial" });
   } catch (e1) {}
   try {
     const m = (process.env.GEMINI_API_KEY || "").trim();
-    if (m) return res.status(200).json({ reply: await postJson("https://googleapis.com", "/v1beta/openai/chat/completions", m, { model: "gemini-2.5-flash", messages: msgs }), plan: "trial" });
+    if (m) return res.status(200).json({ reply: await postJson("generativelanguage.googleapis.com", "/v1beta/openai/chat/completions", m, { model: "gemini-2.5-flash", messages: msgs }), plan: "trial" });
   } catch (e2) { return res.status(502).json({ error: e2.message }); }
   return res.status(500).json({ error: "Check API keys" });
 };
