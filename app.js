@@ -1,6 +1,8 @@
 const SUPABASE_URL = ["https://", "douvuamfftchicjdvgjz", ".supabase.co"].join("");
-const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvdXZ1YW1mZnRjaGljamR2Z2p6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNTQ0MzAsImV4cCI6MjExMjYzMDQzMH0.21u3Fcq50CITWLs5e2mXRpTVZbbQnAmkuxt0dC0disw
-  const MODES = [
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OIo-Fi1Dnia18LK3zap_Zg_vXurqUk";
+const API_BASE = location.protocol.startsWith("http") ? "" : ["https://", "xoloai-super-app-v2", ".vercel.app"].join("");
+
+const MODES = [
   { id: "vajra", name: "Vajra-X1 · General AI", sys: "You are XoloAI (Vajra-X1). Give clear, accurate, direct answers." },
   { id: "brahmastra", name: "Brahmastra-999 · App & Web Builder", sys: "You are XoloAI (Brahmastra-999). Write complete, single-file runnable HTML/CSS/JS or backend code." },
   { id: "chanakya", name: "Chanakya · SaaS & Business", sys: "You are XoloAI (Chanakya). Build actionable SaaS, pricing, and customer acquisition plans." },
@@ -19,9 +21,68 @@ const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiO
   { id: "phantom", name: "Phantom · Minimalist", sys: "You are XoloAI (Phantom). Give the shortest possible accurate answer." }
 ];
 
+const TOPICS = {
+  research: {
+    title: "🔍 Research & Study",
+    sub: "AI Research Platform · Market, Competitor, Academic & Fact Engine",
+    tools: [
+      ["Deep Market Research", "Conduct a structured market research report with TAM, trends, and buyer pain points for: "],
+      ["Competitor Teardown", "Analyze top 5 competitors, their pricing, weaknesses, and how to beat them in: "],
+      ["Academic & Exam Tutor", "Explain this topic from basics to advanced with examples and 5 practice questions: "],
+      ["Executive PDF/Notes Brief", "Summarize these notes into key decisions, risks, and action items:\n"],
+      ["Trend & Opportunity Finder", "Identify emerging profitable niches and software opportunities in: "]
+    ]
+  },
+  studio: {
+    title: "🎨 Media & Reel Studio",
+    sub: "Image Generator Prompts · Video & Reel Scripts · Voiceover & Ads",
+    tools: [
+      ["AI Image Prompt Generator", "Generate 5 ultra-detailed photorealistic image prompts for: "],
+      ["Viral Reel & Shorts Script", "Write a 30-second high-retention Instagram Reel script with hook, body, and CTA for: "],
+      ["YouTube & Promo Video Script", "Write a scene-by-scene video script with visual cues and voiceover for: "],
+      ["Reel Demo & Product Showcase", "Create a 45-second live product demo script showing problem -> solution for: "],
+      ["High-CTR Ad Copy & Hooks", "Write 5 ad headlines, primary text, and scroll-stopping hooks for: "]
+    ]
+  },
+  builder: {
+    title: "💻 Website & App Builder",
+    sub: "Live Website Builder · Web App Generator · Full-Stack Code & APIs",
+    tools: [
+      ["Live Website Builder (HTML/CSS/JS)", "Build a complete, modern single-file responsive website with clean UI for: "],
+      ["Live Web-App Builder", "Build a complete interactive single-file web application with working JS logic for: "],
+      ["SaaS Landing Page + Pricing", "Create a high-converting dark-mode SaaS landing page with pricing cards for: "],
+      ["REST API & Database Architect", "Design database tables and serverless API endpoints for: "],
+      ["Instant Code Debugger", "Find the exact bug in this code and provide the fixed version:\n"]
+    ]
+  },
+  realestate: {
+    title: "🏢 Real Estate & Business",
+    sub: "Real Estate Research · Floor Planner · Retail Shop & Client Ops",
+    tools: [
+      ["Real Estate Deal & ROI Research", "Analyze rental yield, appreciation potential, risks, and checklist for property in: "],
+      ["3D Floor & Building Planner", "Design a practical room-by-room floor layout with dimensions and flow for plot size: "],
+      ["Property Listing & Sales Pitch", "Write a high-converting property brochure description and WhatsApp pitch for: "],
+      ["Shop Udhaar & Client Reminder", "Write a polite Hinglish payment reminder message with UPI details for: "],
+      ["Daily Business & Hisaab Summary", "Calculate revenue, expenses, net profit, and restock priorities from:\n"]
+    ]
+  },
+  saas: {
+    title: "🚀 Cloud, DLP & AI Compute",
+    sub: "XoloAI Cloud & Servers · Supercomputer AI Compute · DLP Security · White-Label SaaS",
+    tools: [
+      ["XoloAI Cloud & Server Architect", "Design a complete cloud server infrastructure, load balancer, auto-scaling, and database setup for: "],
+      ["AI Supercompute & GPU Cluster Plan", "Design an AI training and high-speed inference compute cluster architecture for: "],
+      ["Data Center & Enterprise Roadmap", "Create a phased enterprise infrastructure roadmap from cloud MVP to dedicated AI data center for: "],
+      ["DLP Policy & Data Leak Scanner", "Audit this text/code/workflow for sensitive data leaks (PII, API keys, secrets) and write a strict DLP policy:\n"],
+      ["Online Software Business Builder", "Create a complete SaaS MVP blueprint, tech stack, pricing tiers, and 30-day launch plan for: "],
+      ["White-Label SaaS API & Key", "Generate a ready-to-use REST API integration guide (Node.js, Python, cURL) for: "]
+    ]
+  }
+};
+
 const STORE_KEY = "xolo_chats_v1";
 let sb = null;
-let currentMode = MODES.at(0);
+let currentMode = MODES[0];
 let chats = loadChats();
 let activeChatId = null;
 let attachedText = "";
@@ -29,23 +90,19 @@ let attachedText = "";
 function loadChats() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    const parsed = raw ? JSON.parse(raw) : new Array();
-    return Array.isArray(parsed) ? parsed : new Array();
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch (e) {
-    return new Array();
+    return [];
   }
 }
 
 function saveChats() {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(chats.slice(0, 200)));
-  } catch (e) {}
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(chats.slice(0, 200))); } catch (e) {}
   renderHistory();
 }
 
-function getActiveChat() {
-  return chats.find((c) => c.id === activeChatId) || null;
-}
+function getActiveChat() { return chats.find((c) => c.id === activeChatId) || null; }
 
 function renderHistory() {
   const list = document.getElementById("historyList");
@@ -65,13 +122,11 @@ function renderHistory() {
     title.className = "htitle";
     title.textContent = c.title || "New Chat";
     title.onclick = () => loadChat(c.id);
-
     const del = document.createElement("button");
     del.type = "button";
     del.className = "hdel";
     del.textContent = "✕";
     del.onclick = (e) => { e.stopPropagation(); deleteChat(c.id); };
-
     row.appendChild(title);
     row.appendChild(del);
     list.appendChild(row);
@@ -91,10 +146,7 @@ function loadChat(id) {
 
 function deleteChat(id) {
   chats = chats.filter((c) => c.id !== id);
-  if (activeChatId === id) {
-    activeChatId = null;
-    clearChat(true);
-  }
+  if (activeChatId === id) { activeChatId = null; clearChat(true); }
   saveChats();
 }
 
@@ -107,271 +159,34 @@ if (modelSelect) {
     modelSelect.appendChild(opt);
   });
   modelSelect.addEventListener("change", () => {
-    currentMode = MODES.find((m) => m.id === modelSelect.value) || MODES.at(0);
+    currentMode = MODES.find((m) => m.id === modelSelect.value) || MODES[0];
     addMsg("a", "Engine switched: " + currentMode.name);
+  });
+}
+
+function openTopic(key, btn) {
+  const t = TOPICS[key];
+  if (!t) return;
+  openSec("topic", btn);
+  document.getElementById("topicTitle").textContent = t.title;
+  document.getElementById("topicSub").textContent = t.sub;
+  const grid = document.getElementById("topicGrid");
+  grid.innerHTML = "";
+  t.tools.forEach((pair) => {
+    const card = document.createElement("div");
+    card.className = "fcard";
+    const h = document.createElement("div");
+    h.className = "imp";
+    h.textContent = pair[0];
+    const p = document.createElement("div");
+    p.style.cssText = "font-size:11.5px;color:var(--muted);margin-top:4px";
+    p.textContent = "Click to launch in AI workspace →";
+    card.appendChild(h);
+    card.appendChild(p);
+    card.onclick = () => usePrompt(pair[1]);
+    grid.appendChild(card);
   });
 }
 
 function openSec(id, btn) {
   document.querySelectorAll(".sec").forEach((s) => s.classList.remove("on"));
-  const t = document.getElementById("sec-" + id);
-  if (t) t.classList.add("on");
-  if (btn) {
-    document.querySelectorAll(".nav").forEach((n) => n.classList.remove("on"));
-    btn.classList.add("on");
-  }
-}
-
-function applyTheme(bg, panel, deep, accent, glow, text, muted, border) {
-  const r = document.documentElement.style;
-  r.setProperty("--bg", bg); r.setProperty("--panel", panel); r.setProperty("--deep", deep);
-  r.setProperty("--accent", accent); r.setProperty("--glow", glow); r.setProperty("--text", text);
-  r.setProperty("--muted", muted); r.setProperty("--border", border);
-}
-
-function extractHtmlSnippet(text) {
-  const s = String(text || "");
-  const start = s.indexOf("<!DOCTYPE html>");
-  if (start !== -1) {
-    const end = s.lastIndexOf("</html>");
-    return end !== -1 ? s.slice(start, end + 7) : s.slice(start);
-  }
-  const fence = s.indexOf("html");
-  if (fence !== -1) {
-    const close = s.indexOf("", fence + 7);
-    return close !== -1 ? s.slice(fence + 7, close).trim() : s.slice(fence + 7).trim();
-  }
-  return "";
-}
-
-function appendBubble(role, text) {
-  const hero = document.getElementById("heroBox");
-  if (hero) hero.remove();
-  const box = document.getElementById("chatBox");
-  const d = document.createElement("div");
-  d.className = "msg " + role;
-
-  const body = document.createElement("div");
-  body.textContent = text;
-  d.appendChild(body);
-
-  if (role === "a") {
-    const bar = document.createElement("div");
-    bar.style.cssText = "margin-top:8px;display:flex;gap:6px;flex-wrap:wrap";
-
-    const cp = document.createElement("button");
-    cp.type = "button";
-    cp.className = "btn-o";
-    cp.style.cssText = "padding:3px 9px;font-size:10.5px";
-    cp.textContent = "Copy Output";
-    cp.onclick = () => {
-      navigator.clipboard.writeText(text);
-      cp.textContent = "Copied!";
-      setTimeout(() => { cp.textContent = "Copy Output"; }, 1400);
-    };
-    bar.appendChild(cp);
-
-    const htmlCode = extractHtmlSnippet(text);
-    if (htmlCode) {
-      const run = document.createElement("button");
-      run.type = "button";
-      run.className = "btn-r";
-      run.style.cssText = "padding:3px 10px;font-size:10.5px";
-      run.textContent = "▶️ Run Live Preview";
-      run.onclick = () => openLivePreview(htmlCode);
-      bar.appendChild(run);
-
-      const pub = document.createElement("button");
-      pub.type = "button";
-      pub.className = "btn-w";
-      pub.style.cssText = "padding:3px 10px;font-size:10.5px";
-      pub.textContent = "🌐 Publish Live URL";
-      pub.onclick = async () => {
-        pub.textContent = "Publishing...";
-        const { data: { session } } = await sb.auth.getSession();
-        if (!session || !session.access_token) { pub.textContent = "Login first"; return; }
-        const r = await fetch(API_BASE + "/api/site", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-          body: JSON.stringify({ html: htmlCode, title: "XoloAI App" })
-        });
-        const resData = await r.json();
-        if (r.ok && resData.url) {
-          navigator.clipboard.writeText(resData.url);
-          pub.textContent = "Live! Link Copied";
-          appendBubble("a", "Your website/app is LIVE at: " + resData.url);
-        } else {
-          pub.textContent = "Error";
-          appendBubble("a", "Publish error: " + (resData.error || "Failed"));
-        }
-      };
-      bar.appendChild(pub);
-    }
-    d.appendChild(bar);
-  }
-
-  box.appendChild(d);
-  box.scrollTop = box.scrollHeight;
-}
-
-function openLivePreview(htmlCode) {
-  let modal = document.getElementById("previewModal");
-  if (!modal) {
-    modal = document.createElement("div");
-    modal.id = "previewModal";
-    modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:999;display:flex;flex-direction:column;padding:14px";
-    modal.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#0A0A0D;border:1px solid #E0061B;border-radius:10px 10px 0 0"><span style="color:#E0061B;font-weight:900;font-size:13px">XoloAI Live App Sandbox</span><button type="button" id="closePrev" class="btn-w">Close ✕</button></div><iframe id="prevFrame" sandbox="allow-scripts" style="flex:1;width:100%;background:#FFF;border:1px solid #24242C;border-radius:0 0 10px 10px"></iframe>';
-    document.body.appendChild(modal);
-    document.getElementById("closePrev").onclick = () => { modal.style.display = "none"; };
-  }
-  modal.style.display = "flex";
-  document.getElementById("prevFrame").srcdoc = htmlCode;
-}
-
-function addMsg(role, text) { appendBubble(role, text); }
-
-function clearChat(silent) {
-  activeChatId = null;
-  attachedText = "";
-document.getElementById("chatBox").innerHTML = "";
-  renderHistory();
-  if (!silent) addMsg("a", "New session ready (" + currentMode.name + ").");
-}
-
-function usePrompt(prefix) {
-  openSec("chat", document.querySelector(".nav"));
-  const inp = document.getElementById("msgInp");
-  inp.value = prefix;
-  inp.focus();
-}
-
-function pickFile(inp) {
-  const f = inp.files && inp.files.item(0);
-  if (!f) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    attachedText = String(reader.result || "").slice(0, 6000);
-    addMsg("a", "Attached: " + f.name + " (ab apna sawal likh kar Send dabao)");
-  };
-  reader.readAsText(f);
-}
-
-function startSiriMic() {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return addMsg("a", "Is browser me Mic support nahi hai — Chrome ya Edge use karein.");
-  const rec = new SR();
-  rec.lang = "en-IN";
-  addMsg("a", "Siri Mic ON — boliye...");
-  rec.onresult = (e) => {
-    document.getElementById("msgInp").value = e.results.item(0).item(0).transcript;
-    sendMsg();
-  };
-  rec.onerror = (e) => addMsg("a", "Mic error: " + e.error);
-  rec.start();
-}
-
-function speakLastReply() {
-  if (!("speechSynthesis" in window)) return addMsg("a", "Speaker voice support nahi hai.");
-  window.speechSynthesis.cancel();
-  const c = getActiveChat();
-  const msgs = c ? c.messages : new Array();
-  const lastAi = [...msgs].reverse().find((m) => m.role === "assistant");
-  if (!lastAi) return addMsg("a", "Pehle koi AI reply aane dein.");
-  const u = new SpeechSynthesisUtterance(lastAi.content);
-  u.lang = "en-IN";
-  window.speechSynthesis.speak(u);
-}
-
-async function refreshAuthUi() {
-  if (!sb) return;
-  const { data: { session } } = await sb.auth.getSession();
-  const emailInp = document.getElementById("emailInp"), loginBtn = document.getElementById("loginBtn"), logoutBtn = document.getElementById("logoutBtn"), authState = document.getElementById("authState");
-  if (session && session.user) {
-    authState.textContent = session.user.email;
-    emailInp.style.display = "none"; loginBtn.style.display = "none"; logoutBtn.style.display = "inline-block";
-  } else {
-    authState.textContent = "Account:";
-    emailInp.style.display = "inline-block"; loginBtn.style.display = "inline-block"; logoutBtn.style.display = "none";
-  }
-}
-async function sendMagicLink() {
-  if (!sb) return addMsg("a", "Loading auth, 2 second baad phir dabao.");
-  const email = document.getElementById("emailInp").value.trim();
-  if (!email) return addMsg("a", "Upar apna email address daalein.");
-  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin } });
-  addMsg("a", error ? ("Login error: " + error.message) : "Login link email par bhej diya gaya hai. Inbox khol kar click karein.");
-}
-
-async function logoutUser() { if (sb) await sb.auth.signOut(); addMsg("a", "Logged out."); }
-async function sendMsg() {
-  const inp = document.getElementById("msgInp"), sendBtn = document.getElementById("sendBtn"), raw = inp.value.trim();
-  if (!raw) return;
-  inp.value = "";
-  const fullText = attachedText ? (raw + "\n\nAttached File:\n" + attachedText) : raw;
-  attachedText = "";
-
-  let chat = getActiveChat();
-  if (!chat) {
-    chat = { id: "c_" + Date.now(), title: raw.slice(0, 34), messages: new Array() };
-    chats.unshift(chat);
-    activeChatId = chat.id;
-  }
-
-  appendBubble("u", raw);
-  chat.messages.push({ role: "user", content: fullText, display: raw });
-  saveChats();
-
-  const sessRes = sb ? await sb.auth.getSession() : { data: { session: null } };
-  const token = (sessRes.data && sessRes.data.session && sessRes.data.session.access_token) || "guest-trial";
-
-  sendBtn.disabled = true;
-  try {
-    const apiMsgs = chat.messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
-    const res = await fetch(API_BASE + "/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-      body: JSON.stringify({ messages: [{ role: "system", content: currentMode.sys }, ...apiMsgs] })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Server error");
-    if (data.plan) document.getElementById("sidePlan").textContent = "● Plan: " + data.plan.toUpperCase();
-    chat.messages.push({ role: "assistant", content: data.reply, display: data.reply });
-    saveChats();
-    appendBubble("a", data.reply);
-  } catch (err) {
-    appendBubble("a", "Error: " + err.message);
-  } finally {
-    sendBtn.disabled = false;
-  }
-}
-
-    sendBtn.disabled = false;
-  }
-}
-
-async function startUpgrade(planId) {
-  openSec("pay");
-  const statusEl = document.getElementById("payStatus");
-  if (!sb) { statusEl.textContent = "Page refresh karein."; return; }
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session || !session.access_token) { statusEl.textContent = "Upgrade se pehle email se login karein."; return; }
-  statusEl.textContent = "Order ban raha hai...";
-  const res = await fetch(API_BASE + "/api/checkout", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
-    body: JSON.stringify({ planId: planId || "basic" })
-  });
-  const data = await res.json();
-  statusEl.textContent = res.ok ? ("Order ready (" + data.plan.name + "): " + data.order.id) : ("Error: " + (data.error || "Checkout failed"));
-}
-
-renderHistory();
-
-const s = document.createElement("script");
-s.src = ["https://cdn.jsdelivr", ".net/npm/@supabase", "/supabase-js@2"].join("");
-s.onload = () => {
-  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  sb.auth.onAuthStateChange(() => refreshAuthUi());
-  refreshAuthUi();
-};
-document.head.appendChild(s);
