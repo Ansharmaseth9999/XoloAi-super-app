@@ -235,3 +235,144 @@ function addMsg(role, text) { appendBubble(role, text); }
 function clearChat(silent) {
   activeChatId = null;
   attachedText = "";
+document.getElementById("chatBox").innerHTML = "";
+  renderHistory();
+  if (!silent) addMsg("a", "New session ready (" + currentMode.name + ").");
+}
+
+function usePrompt(prefix) {
+  openSec("chat", document.querySelector(".nav"));
+  const inp = document.getElementById("msgInp");
+  inp.value = prefix;
+  inp.focus();
+}
+
+function pickFile(inp) {
+  const f = inp.files && inp.files.item(0);
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    attachedText = String(reader.result || "").slice(0, 6000);
+    addMsg("a", "Attached: " + f.name + " (ab apna sawal likh kar Send dabao)");
+  };
+  reader.readAsText(f);
+}
+
+function startSiriMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return addMsg("a", "Is browser me Mic support nahi hai — Chrome ya Edge use karein.");
+  const rec = new SR();
+  rec.lang = "en-IN";
+  addMsg("a", "Siri Mic ON — boliye...");
+  rec.onresult = (e) => {
+    document.getElementById("msgInp").value = e.results.item(0).item(0).transcript;
+    sendMsg();
+  };
+  rec.onerror = (e) => addMsg("a", "Mic error: " + e.error);
+  rec.start();
+}
+
+function speakLastReply() {
+  if (!("speechSynthesis" in window)) return addMsg("a", "Speaker voice support nahi hai.");
+  window.speechSynthesis.cancel();
+  const c = getActiveChat();
+  const msgs = c ? c.messages : new Array();
+  const lastAi = [...msgs].reverse().find((m) => m.role === "assistant");
+  if (!lastAi) return addMsg("a", "Pehle koi AI reply aane dein.");
+  const u = new SpeechSynthesisUtterance(lastAi.content);
+  u.lang = "en-IN";
+  window.speechSynthesis.speak(u);
+}
+
+async function refreshAuthUi() {
+  if (!sb) return;
+  const { data: { session } } = await sb.auth.getSession();
+  const emailInp = document.getElementById("emailInp"), loginBtn = document.getElementById("loginBtn"), logoutBtn = document.getElementById("logoutBtn"), authState = document.getElementById("authState");
+  if (session && session.user) {
+    authState.textContent = session.user.email;
+    emailInp.style.display = "none"; loginBtn.style.display = "none"; logoutBtn.style.display = "inline-block";
+  } else {
+    authState.textContent = "Account:";
+    emailInp.style.display = "inline-block"; loginBtn.style.display = "inline-block"; logoutBtn.style.display = "none";
+  }
+}
+
+async function sendMagicLink() {
+  if (!sb) return addMsg("a", "Loading auth, 2 second baad phir dabao.");
+  const email = document.getElementById("emailInp").value.trim();
+  if (!email) return addMsg("a", "Upar apna email address daalein.");
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin } });
+  addMsg("a", error ? ("Login error: " + error.message) : "Login link email par bhej diya gaya hai. Inbox khol kar click karein.");
+}
+
+async function logoutUser() { if (sb) await sb.auth.signOut(); addMsg("a", "Logged out."); }
+
+async function sendMsg() {
+  const inp = document.getElementById("msgInp"), sendBtn = document.getElementById("sendBtn"), raw = inp.value.trim();
+  if (!raw) return;
+  inp.value = "";
+  const fullText = attachedText ? (raw + "\n\nAttached File:\n" + attachedText) : raw;
+  attachedText = "";
+
+  let chat = getActiveChat();
+  if (!chat) {
+    chat = { id: "c_" + Date.now(), title: raw.slice(0, 34), messages: new Array() };
+    chats.unshift(chat);
+    activeChatId = chat.id;
+  }
+
+  appendBubble("u", raw);
+  chat.messages.push({ role: "user", content: fullText, display: raw });
+  saveChats();
+
+  if (!sb) return appendBubble("a", "Page refresh karein.");
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session || !session.access_token) return appendBubble("a", "Pehle upar email daal kar login link se sign in karein.");
+
+  sendBtn.disabled = true;
+  try {
+    const apiMsgs = chat.messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
+    const res = await fetch(API_BASE + "/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+      body: JSON.stringify({ messages: [{ role: "system", content: currentMode.sys }, ...apiMsgs] })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Server error");
+    if (data.plan) document.getElementById("sidePlan").textContent = "● Plan: " + data.plan.toUpperCase();
+    chat.messages.push({ role: "assistant", content: data.reply, display: data.reply });
+    saveChats();
+    appendBubble("a", data.reply);
+  } catch (err) {
+    appendBubble("a", "Error: " + err.message);
+  } finally {
+    sendBtn.disabled = false;
+  }
+}
+
+async function startUpgrade(planId) {
+  openSec("pay");
+  const statusEl = document.getElementById("payStatus");
+  if (!sb) { statusEl.textContent = "Page refresh karein."; return; }
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session || !session.access_token) { statusEl.textContent = "Upgrade se pehle email se login karein."; return; }
+  statusEl.textContent = "Order ban raha hai...";
+  const res = await fetch(API_BASE + "/api/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+    body: JSON.stringify({ planId: planId || "basic" })
+  });
+  const data = await res.json();
+  statusEl.textContent = res.ok ? ("Order ready (" + data.plan.name + "): " + data.order.id) : ("Error: " + (data.error || "Checkout failed"));
+}
+
+renderHistory();
+
+const s = document.createElement("script");
+s.src = ["https://cdn.jsdelivr", ".net/npm/@supabase", "/supabase-js@2"].join("");
+s.onload = () => {
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  sb.auth.onAuthStateChange(() => refreshAuthUi());
+  refreshAuthUi();
+};
+document.head.appendChild(s);
