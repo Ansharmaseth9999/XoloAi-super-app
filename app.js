@@ -294,7 +294,6 @@ async function refreshAuthUi() {
     emailInp.style.display = "inline-block"; loginBtn.style.display = "inline-block"; logoutBtn.style.display = "none";
   }
 }
-
 async function sendMagicLink() {
   if (!sb) return addMsg("a", "Loading auth, 2 second baad phir dabao.");
   const email = document.getElementById("emailInp").value.trim();
@@ -304,7 +303,6 @@ async function sendMagicLink() {
 }
 
 async function logoutUser() { if (sb) await sb.auth.signOut(); addMsg("a", "Logged out."); }
-
 async function sendMsg() {
   const inp = document.getElementById("msgInp"), sendBtn = document.getElementById("sendBtn"), raw = inp.value.trim();
   if (!raw) return;
@@ -323,16 +321,15 @@ async function sendMsg() {
   chat.messages.push({ role: "user", content: fullText, display: raw });
   saveChats();
 
-  if (!sb) return appendBubble("a", "Page refresh karein.");
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session || !session.access_token) return appendBubble("a", "Pehle upar email daal kar login link se sign in karein.");
+  const sessRes = sb ? await sb.auth.getSession() : { data: { session: null } };
+  const token = (sessRes.data && sessRes.data.session && sessRes.data.session.access_token) || "guest-trial";
 
   sendBtn.disabled = true;
   try {
     const apiMsgs = chat.messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
     const res = await fetch(API_BASE + "/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token },
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
       body: JSON.stringify({ messages: [{ role: "system", content: currentMode.sys }, ...apiMsgs] })
     });
     const data = await res.json();
@@ -344,6 +341,10 @@ async function sendMsg() {
   } catch (err) {
     appendBubble("a", "Error: " + err.message);
   } finally {
+    sendBtn.disabled = false;
+  }
+}
+
     sendBtn.disabled = false;
   }
 }
