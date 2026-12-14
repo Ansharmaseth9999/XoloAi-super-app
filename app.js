@@ -1,8 +1,6 @@
 const SUPABASE_URL = ["https://", "douvuamfftchicjdvgjz", ".supabase.co"].join("");
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_OIo-Fi1Dnia18LK3zap_Zg_vXurqUk";
-const API_BASE = location.protocol.startsWith("http") ? "" : ["https://", "xoloai-super-app-v2", ".vercel.app"].join("");
-
-const MODES = [
+const SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvdXZ1YW1mZnRjaGljamR2Z2p6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNTQ0MzAsImV4cCI6MjExMjYzMDQzMH0.21u3Fcq50CITWLs5e2mXRpTVZbbQnAmkuxt0dC0disw
+  const MODES = [
   { id: "vajra", name: "Vajra-X1 · General AI", sys: "You are XoloAI (Vajra-X1). Give clear, accurate, direct answers." },
   { id: "brahmastra", name: "Brahmastra-999 · App & Web Builder", sys: "You are XoloAI (Brahmastra-999). Write complete, single-file runnable HTML/CSS/JS or backend code." },
   { id: "chanakya", name: "Chanakya · SaaS & Business", sys: "You are XoloAI (Chanakya). Build actionable SaaS, pricing, and customer acquisition plans." },
