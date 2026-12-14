@@ -28,9 +28,36 @@ function usePrompt(p) { openSec("chat", document.querySelector(".nav")); const i
 function clearChat() { activeId = null; document.getElementById("chatBox").innerHTML = ""; appendBubble("a", "New session ready."); }
 
 function appendBubble(role, text) {
-  const h = document.getElementById("heroBox"); if (h) h.remove();
-  const box = document.getElementById("chatBox"), d = document.createElement("div");
-  d.className = "msg " + role; d.textContent = text; box.appendChild(d); box.scrollTop = box.scrollHeight;
+  const h = document.getElementById("heroBox");
+  if (h) h.remove();
+  const box = document.getElementById("chatBox");
+  const d = document.createElement("div");
+  d.className = "msg " + role;
+
+  const body = document.createElement("div");
+  body.style.whiteSpace = "pre-wrap";
+  body.textContent = text;
+  d.appendChild(body);
+
+  if (role === "a") {
+    const bar = document.createElement("div");
+    bar.style.cssText = "margin-top:8px;display:flex;gap:6px";
+    const cp = document.createElement("button");
+    cp.type = "button";
+    cp.className = "btn-o";
+    cp.style.cssText = "padding:3px 10px;font-size:11px";
+    cp.textContent = "📋 Copy Code / Output";
+    cp.onclick = function () {
+      navigator.clipboard.writeText(text);
+      cp.textContent = "✓ Copied!";
+      setTimeout(function () { cp.textContent = "📋 Copy Code / Output"; }, 1500);
+    };
+    bar.appendChild(cp);
+    d.appendChild(bar);
+  }
+
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
 }
 
 function pickFile(inp) { const f = inp.files && inp.files.item(0); if (!f) return; const r = new FileReader(); r.onload = () => { attached = String(r.result || "").slice(0, 5000); appendBubble("a", "Attached: " + f.name); }; r.readAsText(f); }
@@ -102,5 +129,12 @@ function generateVideoNow() {
   const topic = inp.value.trim() || prompt("Kis topic par Video / Reel banani hai?");
   if (!topic) return;
   inp.value = "Create a complete 30-second viral video & reel production package for: " + topic + "\nInclude: 1) Scroll-stopping 3-sec Hook, 2) 4 Scene-by-Scene Visual Shots with camera angles, 3) Exact Hindi/English Voiceover script, 4) Background music mood & captions.";
+  sendMsg();
+}
+function runDeepResearch() {
+  const inp = document.getElementById("msgInp");
+  const topic = inp.value.trim() || prompt("Kis topic par XoloAI Deep Research karni hai?");
+  if (!topic) return;
+  inp.value = "Act as XoloAI Deep Research Platform. Produce an executive research report on: " + topic + "\nStructure strictly into: 1) Executive Summary, 2) Market & Technical Facts, 3) Competitor & Architecture Comparison, 4) Risks & Blind Spots, 5) 30-Day Actionable Roadmap.";
   sendMsg();
 }
