@@ -101,21 +101,45 @@
         <div class="pcard"><div><div style="font-size:11px;color:var(--muted)">STARTER</div><div style="font-size:19px;font-weight:900;margin-top:3px">Basic · $199 <span style="font-size:12px;color:var(--muted)">/ 1 Month</span></div><p style="font-size:11.5px;color:var(--muted);margin-top:5px">400 messages/day · All 16 AI modes</p></div><button type="button" class="btn-w" onclick="startUpgrade('basic')">Choose Basic ($199)</button></div>
         <div class="pcard hot"><div><div class="imp" style="font-size:10.5px">POPULAR · +1 MONTH FREE TRIAL</div><div style="font-size:19px;font-weight:900;margin-top:3px">Pro · $499 <span style="font-size:12px;color:var(--muted)">/ 6 Months + 1 Mo Free</span></div><p style="font-size:11.5px;color:var(--muted);margin-top:5px">Total 7 months access · 1,000 messages/day</p></div><button type="button" class="btn-r" onclick="startUpgrade('pro')">Choose Pro ($499)</button></div>
         <div class="pcard"><div><div style="font-size:11px;color:var(--muted)">ANNUAL</div><div style="font-size:19px;font-weight:900;margin-top:3px">Yearly · $999 <span style="font-size:12px;color:var(--muted)">/ 1 Year</span></div><p style="font-size:11.5px;color:var(--muted);margin-top:5px">12 months access · 2,500 messages/day</p></div><button type="button" class="btn-w" onclick="startUpgrade('yearly')">Choose Yearly ($999)</button></div>
+         </div>
+    <section id="sec-eco" class="sec">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div>
+        <div class="imp" style="font-size:14px">XOLOAI Ecosystem</div>
+        <div style="font-size:12px;color:var(--muted)">5 Pillars, 40 Core Topics aur 20 Values (by default hidden)</div>
       </div>
+      <button id="ecoToggleBtn" type="button" class="btn-o" onclick="toggleEcosystemDetails()">Show Ecosystem</button>
+    </div>
+    <div id="xoloEcosystem" hidden></div>
+  </section>
       <div id="payStatus" style="font-size:12px;color:var(--accent);margin-top:9px"></div>
     </div>
   </section>
 
- <form class="dock" onsubmit="event.preventDefault();sendMsg()">
+<form class="dock" onsubmit="event.preventDefault();sendMsg()">
     <input id="filePick" type="file" style="display:none" onchange="pickFile(this)">
-    <button type="button" class="btn-o" style="border-radius:50%;width:34px;height:34px;font-size:17px;padding:0" title="Attach file" onclick="document.getElementById('filePick').click()">+</button>
-    <input id="msgInp" type="text" placeholder="Ask XoloAI anything or tap Mic..." autocomplete="off">
-    <button type="button" class="btn-o" style="border-radius:50%;width:34px;height:34px;padding:0" title="Siri Voice Input" onclick="startSiriMic()">🎙️</button>
-      <button type="button" class="btn-o" style="border-radius:50%;width:34px;height:34px;padding:0" title="Read Reply Aloud" onclick="speakLastReply()">🔊</button>
-  <button type="button" class="btn-o" style="padding:0 10px;height:34px;font-size:11.5px;white-space:nowrap" onclick="generateImageNow()">🎨 Image</button>
-    <button type="button" class="btn-o" style="padding:0 10px;height:34px;font-size:11.5px;white-space:nowrap" onclick="generateVideoNow()">🎬 Video</button>
- <button type="button" class="btn-o" style="padding:0 10px;height:34px;font-size:11.5px;white-space:nowrap" onclick="runDeepResearch()">🔬 Research</button>
-   <button id="sendBtn" type="submit" class="send-btn">Send</button>
+    <button type="button" class="icon-btn" title="Attach file" aria-label="Attach file" onclick="document.getElementById('filePick').click()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button type="button" class="icon-btn" title="Generate image" aria-label="Generate image" onclick="generateImageNow()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    </button>
+    <button type="button" class="icon-btn" title="Generate video script" aria-label="Generate video script" onclick="generateVideoNow()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4V8z"/></svg>
+    </button>
+    <button type="button" class="icon-btn" title="Deep research" aria-label="Deep research" onclick="runDeepResearch()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+    <input id="msgInp" type="text" placeholder="Message XoloAI..." autocomplete="off">
+    <button type="button" class="icon-btn" title="Voice input" aria-label="Voice input" onclick="startSiriMic()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <button type="button" class="icon-btn" title="Read aloud" aria-label="Read aloud" onclick="speakLastReply()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+    <button id="sendBtn" type="submit" class="send-icon" title="Send" aria-label="Send">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
   </form>
 </main>
 
