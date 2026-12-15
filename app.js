@@ -138,3 +138,9 @@ function runDeepResearch() {
   inp.value = "Act as XoloAI Deep Research Platform. Produce an executive research report on: " + topic + "\nStructure strictly into: 1) Executive Summary, 2) Market & Technical Facts, 3) Competitor & Architecture Comparison, 4) Risks & Blind Spots, 5) 30-Day Actionable Roadmap.";
   sendMsg();
 }
+function openEcosystem(btn) {
+  openSec("eco", btn);
+  if (typeof window.renderXoloEcosystem === "function") {
+    window.renderXoloEcosystem("xoloEcosystem");
+  }
+}
