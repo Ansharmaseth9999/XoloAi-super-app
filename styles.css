@@ -36,3 +36,66 @@ html[style*="--bg: #FFF"] .msg.a, html[style*="--bg:#FFF"] .msg.a { color: #0909
 html[style*="--bg: #FFF"] .send-btn, html[style*="--bg:#FFF"] .send-btn,
 html[style*="--bg: #FFF"] .btn-w, html[style*="--bg:#FFF"] .btn-w { background: #09090B !important; color: #FFFFFF !important; border-color: #09090B !important; }
 html[style*="--bg: #FFF"] .dock .btn-o, html[style*="--bg:#FFF"] .dock .btn-o { background: #09090B !important; color: #FFFFFF !important; border-color: #09090B !important; }
+button, .btn-o, .btn-w, .btn-r, .nav {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  border-radius: 8px;
+  padding: 8px 14px;
+  border: 1px solid #2E2E2E;
+  background: #111111;
+  color: #F4F4F5;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+button:hover, .btn-o:hover, .btn-w:hover, .nav:hover {
+  background: #1F1F1F;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+.btn-w, .btn-r, .nav.on {
+  background: #FFFFFF;
+  color: #09090B;
+  border-color: #FFFFFF;
+}
+
+.btn-w:hover, .btn-r:hover, .nav.on:hover {
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dock .icon-btn, .dock .send-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.dock .icon-btn {
+  background: #111111;
+  color: #E4E4E7;
+  border: 1px solid #2E2E2E;
+}
+
+.dock .icon-btn:hover {
+  background: #1F1F1F;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+.dock .send-icon {
+  background: #FFFFFF;
+  color: #09090B;
+  border: 1px solid #FFFFFF;
+}
