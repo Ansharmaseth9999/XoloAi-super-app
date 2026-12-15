@@ -34,6 +34,7 @@
       <button class="nav" onclick="openSec('code',this)">Coding Lab</button>
       <button class="nav" onclick="openSec('biz',this)">Shop & Business Ops</button>
       <button class="nav" onclick="openSec('models',this)">16 AI Modes</button>
+     <button class="nav" onclick="openEcosystem(this)">Ecosystem</button>
       <button class="nav" onclick="openSec('pay',this)">Subscription Plans</button>
     </div>
   </div>
@@ -89,7 +90,9 @@
   <section id="sec-biz" class="sec"><div class="card"><div class="imp">Shop & Business Ops</div><div class="grid"><div class="fcard" onclick="usePrompt('Write a polite Hinglish udhaar reminder for: ')">Udhaar Reminder</div><div class="fcard" onclick="usePrompt('Summarize today shop sales and expenses:\n')">Night Hisaab</div><div class="fcard" onclick="usePrompt('Write a 4-line client outreach DM for: ')">Client Outreach</div></div></div></section>
 
   <section id="sec-models" class="sec"><div class="card"><div class="imp">16 XoloAI Specialized Modes</div><div id="modesGrid" class="grid"></div></div></section>
-
+<section id="sec-eco" class="sec">
+    <div id="xoloEcosystem"></div>
+  </section>
   <section id="sec-pay" class="sec">
     <div class="card">
       <div class="imp" style="font-size:15px">XoloAI Membership Plans</div>
@@ -116,6 +119,8 @@
   </form>
 </main>
 
+<script src="catalog.js"></script>
 <script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
