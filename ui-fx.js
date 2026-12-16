@@ -1,20 +1,35 @@
 (function () {
   if (document.getElementById("xoloRail")) return;
 
+  function ico(body) {
+    return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + body + '</svg>';
+  }
+
+  const ICONS = {
+    brand: ico('<path d="M5 5l14 14M19 5L5 19"/>'),
+    chat: ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+    models: ico('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'),
+    eco: ico('<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/>'),
+    research: ico('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+    image: ico('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>'),
+    video: ico('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4V8z"/>'),
+    login: ico('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')
+  };
+
   const rail = document.createElement("aside");
   rail.id = "xoloRail";
   rail.className = "xrail";
   rail.innerHTML =
     '<div class="xrail-top">' +
       '<button type="button" class="xrail-brand" id="xrailToggle" title="Expand menu">' +
-        '<span class="xrail-logo">X</span>' +
+        '<span class="xrail-logo">' + ICONS.brand + '</span>' +
         '<span class="xrail-label">XoloAI</span>' +
       '</button>' +
     '</div>' +
     '<div class="xrail-list">' +
-      '<button type="button" class="xrail-item" data-act="chat" title="Chat"><span class="xrail-ico">C</span><span class="xrail-label">Chat</span></button>' +
-      '<button type="button" class="xrail-item" data-act="models" title="Models"><span class="xrail-ico">M</span><span class="xrail-label">Models</span></button>' +
-      '<button type="button" class="xrail-item" data-act="eco-parent" title="Ecosystem"><span class="xrail-ico">E</span><span class="xrail-label">Ecosystem</span></button>' +
+      '<button type="button" class="xrail-item" data-act="chat" title="Chat"><span class="xrail-ico">' + ICONS.chat + '</span><span class="xrail-label">Chat</span></button>' +
+      '<button type="button" class="xrail-item" data-act="models" title="Models"><span class="xrail-ico">' + ICONS.models + '</span><span class="xrail-label">Models</span></button>' +
+      '<button type="button" class="xrail-item" data-act="eco-parent" title="Ecosystem"><span class="xrail-ico">' + ICONS.eco + '</span><span class="xrail-label">Ecosystem</span></button>' +
       '<div class="xrail-sub" id="xrailSub" hidden>' +
         '<button type="button" class="xrail-sub-btn" data-prompt="Build an AI workflow for: ">AI Intelligence</button>' +
         '<button type="button" class="xrail-sub-btn" data-prompt="Automate business process for: ">Automation</button>' +
@@ -22,10 +37,10 @@
         '<button type="button" class="xrail-sub-btn" data-prompt="Create marketing campaign for: ">Marketing &amp; Ads</button>' +
         '<button type="button" class="xrail-sub-btn" data-prompt="Create visual shot list for: ">Creative Studio</button>' +
       '</div>' +
-      '<button type="button" class="xrail-item" data-act="research" title="Research"><span class="xrail-ico">R</span><span class="xrail-label">Research</span></button>' +
-      '<button type="button" class="xrail-item" data-act="image" title="Image"><span class="xrail-ico">I</span><span class="xrail-label">Image</span></button>' +
-      '<button type="button" class="xrail-item" data-act="video" title="Video"><span class="xrail-ico">V</span><span class="xrail-label">Video</span></button>' +
-      '<button type="button" class="xrail-item" data-act="login" title="Sign In"><span class="xrail-ico">L</span><span class="xrail-label">Sign In</span></button>' +
+      '<button type="button" class="xrail-item" data-act="research" title="Research"><span class="xrail-ico">' + ICONS.research + '</span><span class="xrail-label">Research</span></button>' +
+      '<button type="button" class="xrail-item" data-act="image" title="Image"><span class="xrail-ico">' + ICONS.image + '</span><span class="xrail-label">Image</span></button>' +
+      '<button type="button" class="xrail-item" data-act="video" title="Video"><span class="xrail-ico">' + ICONS.video + '</span><span class="xrail-label">Video</span></button>' +
+      '<button type="button" class="xrail-item" data-act="login" title="Sign In"><span class="xrail-ico">' + ICONS.login + '</span><span class="xrail-label">Sign In</span></button>' +
     '</div>';
   document.body.appendChild(rail);
 
