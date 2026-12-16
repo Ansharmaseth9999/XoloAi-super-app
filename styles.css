@@ -391,3 +391,17 @@ html, body, .main {
 }
 .xrail-label { display: none; font-size: 13px; white-space: nowrap; }
 .xrail.open .xrail-label { display: inline; }
+.xrail {
+  border: 1.5px solid #FF0014 !important;
+  box-shadow: 0 0 0 1px rgba(255, 0, 20, 0.25) !important;
+}
+.xrail-logo-brand {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
