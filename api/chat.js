@@ -43,6 +43,21 @@ function postJson(hostname, path, headers, payload) {
 
 module.exports = async function (req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+const auth = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
+  if (auth.startsWith("xolo_")) {
+    const crypto = require("crypto");
+    const { createClient } = require("@supabase/supabase-js");
+    const sbAdmin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+    const keyHash = crypto.createHash("sha256").update(auth).digest("hex");
+    const { data: row } = await sbAdmin
+      .from("api_keys")
+      .select("id, active")
+      .eq("key_hash", keyHash)
+      .maybeSingle();
+    if (!row || !row.active) {
+      return res.status(401).json({ error: "Invalid or revoked XoloAI API key" });
+    }
+  }  
   const msgs = (req.body && req.body.messages) || [];
   const errs = [];
 
