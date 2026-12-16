@@ -46,7 +46,7 @@ var LOGO = (function () {
   var brand = document.createElement("button");
   brand.type = "button";
   brand.className = "xrail-brand";
-  brand.innerHTML = '<span class="xrail-logo-brand">' + LOGO + '</span><span class="xrail-label">XoloAI</span>';
+brand.innerHTML = '<span class="xrail-logo-brand">' + LOGO + '</span><span class="xrail-label xolo-wordmark">XOLOAI</span>';
   brand.onclick = function () { rail.classList.toggle("open"); };
   rail.appendChild(brand);
 
