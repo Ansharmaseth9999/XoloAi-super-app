@@ -74,4 +74,48 @@
   });
 
   document.body.appendChild(rail);
+var xoloProjectModules = [
+    ["Frontend · index.html", "Explain or update XoloAI index.html: "],
+    ["Frontend · styles.css", "Explain or update XoloAI styles.css: "],
+    ["Frontend · app.js", "Explain or update XoloAI app.js: "],
+    ["Frontend · ui-fx.js", "Explain or update XoloAI ui-fx.js: "],
+    ["Catalog · catalog.js", "Open XoloAI 15-Ecosystem catalog workflow: "],
+    ["Models · models.js", "Configure XoloAI 10 preset models: "],
+    ["Enterprise · enterprise.js", "Run XoloAI Enterprise Architecture or Pilot review: "],
+    ["Backend · api/chat.js", "Audit or update XoloAI api/chat.js backend: "],
+    ["Auth · Supabase", "Check XoloAI Supabase auth and database setup: "],
+    ["PWA · manifest.json & sw.js", "Check XoloAI installable PWA setup: "]
+  ];
+
+  var projHead = document.createElement("button");
+  projHead.type = "button";
+  projHead.className = "xrail-item";
+  projHead.title = "Project Overview";
+  projHead.innerHTML =
+    '<span class="xrail-ico">' + ico('<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') + '</span>' +
+    '<span class="xrail-label">Project Overview</span>';
+
+  var projTree = document.createElement("div");
+  projTree.style.cssText = "display:none;flex-direction:column;gap:2px;margin:2px 0 6px 26px;padding-left:8px;border-left:1px solid #303030";
+
+  xoloProjectModules.forEach(function (mod) {
+    var item = document.createElement("button");
+    item.type = "button";
+    item.textContent = mod.at(0);
+    item.style.cssText = "background:transparent;border:none;color:#B4B4B4;font-size:12px;text-align:left;padding:4px 6px;border-radius:6px;cursor:pointer";
+    item.onmouseenter = function () { item.style.background = "#262626"; item.style.color = "#FFFFFF"; };
+    item.onmouseleave = function () { item.style.background = "transparent"; item.style.color = "#B4B4B4"; };
+    item.onclick = function () {
+      if (typeof usePrompt === "function") usePrompt(mod.at(1));
+    };
+    projTree.appendChild(item);
+  });
+
+  projHead.onclick = function () {
+    rail.classList.add("open");
+    projTree.style.display = projTree.style.display === "none" ? "flex" : "none";
+  };
+
+  rail.appendChild(projHead);
+  rail.appendChild(projTree);
 })();
