@@ -140,12 +140,32 @@
   document.getElementById("xapiClose").onclick = function () { apiModal.hidden = true; };
   document.getElementById("xplugClose").onclick = function () { plugModal.hidden = true; };
 
-  document.getElementById("xapiCreate").onclick = function () {
+document.getElementById("xapiCreate").onclick = async function () {
     const label = document.getElementById("xapiLabel").value.trim() || "default";
-    const bytes = new Uint8Array(12);
-    crypto.getRandomValues(bytes);
-    const hex = Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-    document.getElementById("xapiOut").textContent = label + ": xolo_" + hex + " (server verification requires /api/keys)";
+    const out = document.getElementById("xapiOut");
+    if (typeof sb === "undefined" || !sb) {
+      out.textContent = "Pehle Sign In karein.";
+      return;
+    }
+    const sessRes = await sb.auth.getSession();
+    const token = sessRes.data && sessRes.data.session && sessRes.data.session.access_token;
+    if (!token) {
+      out.textContent = "Real key banane ke liye pehle Sign In karein.";
+      return;
+    }
+    out.textContent = "Key ban rahi hai...";
+    const res = await fetch("/api/keys", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token
+      },
+      body: JSON.stringify({ label: label })
+    });
+    const data = await res.json();
+    out.textContent = res.ok
+      ? (data.label + ": " + data.apiKey + " (abhi copy kar lein)")
+      : ("Error: " + (data.error || "Failed"));
   };
 
   rail.querySelectorAll(".xrail-item").forEach(function (btn) {
