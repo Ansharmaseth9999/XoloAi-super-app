@@ -7,7 +7,10 @@ function postJson(hostname, path, headers, payload) {
       hostname: hostname,
       path: path,
       method: "POST",
-      headers: Object.assign({ "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) }, headers)
+      headers: Object.assign(
+        { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(body) },
+        headers
+      )
     }, (res) => {
       let raw = "";
       res.on("data", (c) => { raw += c; });
@@ -16,7 +19,9 @@ function postJson(hostname, path, headers, payload) {
           const d = JSON.parse(raw);
           if (res.statusCode >= 200 && res.statusCode < 300) resolve(d);
           else reject(new Error((d.error && d.error.message) || ("HTTP " + res.statusCode)));
-        } catch (e) { reject(new Error("HTTP " + res.statusCode)); }
+        } catch (e) {
+          reject(new Error("HTTP " + res.statusCode));
+        }
       });
     });
     req.on("error", reject);
@@ -32,20 +37,38 @@ module.exports = async function (req, res) {
 
   const g = (process.env.GROQ_API_KEY || "").trim();
   if (g) {
-    try {
-      const d = await postJson("api.groq.com", "/openai/v1/chat/completions", { Authorization: "Bearer " + g }, { model: "llama-3.1-8b-instant", messages: msgs });
-      return res.status(200).json({ reply: d.choices[0].message.content, plan: "trial" });
-    } catch (e1) { errs.push("Groq: " + e1.message); }
+    for (const gm of ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]) {
+      try {
+        const d = await postJson(
+          "https://groq.com",
+          "/openai/v1/chat/completions",
+          { Authorization: "Bearer " + g },
+          { model: gm, messages: msgs }
+        );
+        return res.status(200).json({ reply: d.choices[0].message.content, plan: "trial" });
+      } catch (e1) {
+        errs.push("Groq(" + gm + "): " + e1.message);
+      }
+    }
   }
 
   const m = (process.env.GEMINI_API_KEY || "").trim();
   if (m) {
-    try {
-      const prompt = msgs.map((x) => x.role + ": " + x.content).join("\n");
-      const d2 = await postJson("generativelanguage.googleapis.com", "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(m), {}, { contents: [{ parts: [{ text: prompt }] }] });
-      const text = d2.candidates[0].content.parts[0].text;
-      return res.status(200).json({ reply: text, plan: "trial" });
-    } catch (e2) { errs.push("Gemini: " + e2.message); }
+    const prompt = msgs.map((x) => x.role + ": " + x.content).join("\n");
+    for (const mm of ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"]) {
+      try {
+        const d2 = await postJson(
+          "https://googleapis.com",
+          "/v1beta/models/" + mm + ":generateContent?key=" + encodeURIComponent(m),
+          {},
+          { contents: [{ parts: [{ text: prompt }] }] }
+        );
+        const text = d2.candidates[0].content.parts[0].text;
+        return res.status(200).json({ reply: text, plan: "trial" });
+      } catch (e2) {
+        errs.push("Gemini(" + mm + "): " + e2.message);
+      }
+    }
   }
 
   return res.status(502).json({ error: errs.join(" | ") || "Keys missing" });
