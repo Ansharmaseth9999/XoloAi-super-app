@@ -57,21 +57,56 @@ function toggleEcosystemDetails() {
   }
 }
 
-function appendBubble(role, text) {
-  const h = document.getElementById("heroBox"); if (h) h.remove();
-  const box = document.getElementById("chatBox"), d = document.createElement("div");
-  d.className = "msg " + role;
-  const body = document.createElement("div"); body.style.whiteSpace = "pre-wrap"; body.textContent = text;
-  d.appendChild(body);
-  if (role === "a") {
-    const bar = document.createElement("div"); bar.style.cssText = "margin-top:8px;display:flex;gap:6px";
-    const cp = document.createElement("button"); cp.type = "button"; cp.className = "btn-o"; cp.style.cssText = "padding:3px 10px;font-size:11px"; cp.textContent = "Copy Code / Output";
-    cp.onclick = function () { navigator.clipboard.writeText(text); cp.textContent = "Copied!"; setTimeout(function () { cp.textContent = "Copy Code / Output"; }, 1500); };
-    bar.appendChild(cp); d.appendChild(bar);
-  }
-  box.appendChild(d); box.scrollTop = box.scrollHeight;
+function extractCodeBlock(text) {
+  const s = String(text || "");
+  const fence = "\x60\x60\x60";
+  const start = s.indexOf(fence);
+  if (start === -1) return "";
+  const firstLineEnd = s.indexOf("\n", start + 3);
+  const codeStart = firstLineEnd !== -1 ? firstLineEnd + 1 : start + 3;
+  const end = s.indexOf(fence, codeStart);
+  return (end !== -1 ? s.slice(codeStart, end) : s.slice(codeStart)).trim();
 }
 
+function appendBubble(role, text) {
+  const h = document.getElementById("heroBox");
+  if (h) h.remove();
+  const box = document.getElementById("chatBox");
+  const d = document.createElement("div");
+  d.className = "msg " + role;
+
+  const body = document.createElement("div");
+  body.style.whiteSpace = "pre-wrap";
+  body.textContent = text;
+  d.appendChild(body);
+
+  if (role === "a") {
+    const codeText = extractCodeBlock(text);
+    if (codeText) {
+      const bar = document.createElement("div");
+      bar.style.cssText = "margin-top:8px;display:flex;gap:6px";
+      const cp = document.createElement("button");
+      cp.type = "button";
+      cp.className = "icon-btn";
+      cp.title = "Copy code";
+      cp.setAttribute("aria-label", "Copy code");
+      cp.style.cssText = "width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center";
+      const copySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const checkSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+      cp.innerHTML = copySvg;
+      cp.onclick = function () {
+        navigator.clipboard.writeText(codeText);
+        cp.innerHTML = checkSvg;
+        setTimeout(function () { cp.innerHTML = copySvg; }, 1400);
+      };
+      bar.appendChild(cp);
+      d.appendChild(bar);
+    }
+  }
+
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
 function pickFile(inp) { const f = inp.files && inp.files.item(0); if (!f) return; const r = new FileReader(); r.onload = () => { attached = String(r.result || "").slice(0, 5000); appendBubble("a", "Attached: " + f.name); }; r.readAsText(f); }
 function startSiriMic() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return appendBubble("a", "Use Chrome for Mic."); const r = new SR(); r.lang = "en-IN"; r.onresult = (e) => { document.getElementById("msgInp").value = e.results.item(0).item(0).transcript; sendMsg(); }; r.start(); }
 function speakLastReply() { if (!("speechSynthesis" in window)) return; const c = chats.find((x) => x.id === activeId); const last = c && [...c.messages].reverse().find((m) => m.role === "assistant"); if (last) speechSynthesis.speak(new SpeechSynthesisUtterance(last.content)); }
