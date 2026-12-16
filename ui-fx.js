@@ -1,8 +1,6 @@
 (function () {
-  ["xoloRail", "xoloNeuLogin", "xoloApiModal", "xoloPlugModal"].forEach(function (id) {
-    var old = document.getElementById(id);
-    if (old) old.remove();
-  });
+  var old = document.getElementById("xoloRail");
+  if (old) old.remove();
 
   function ico(d) {
     return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
@@ -13,7 +11,6 @@
   var items = [
     ["command", "XoloAI Command Chat", ico('<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>')],
     ["chat", "Chat", ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')],
-   ["projects", "Projects", ico('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')],
     ["coding", "Coding Lab & Business Dev Ops", ico('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>')],
     ["prompt", "Prompt Generator", ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>')],
     ["image", "AI Image Generator", ico('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>')],
@@ -48,7 +45,6 @@
       var act = it[0];
       if (act === "command" && typeof usePrompt === "function") usePrompt("XoloAI Command: ");
       if (act === "chat" && typeof openSec === "function") openSec("chat");
-     if (act === "projects" && typeof usePrompt === "function") usePrompt("Project: ");
       if (act === "coding" && typeof usePrompt === "function") usePrompt("Act as XoloAI Coding Lab and Business Development Ops: ");
       if (act === "prompt" && typeof usePrompt === "function") usePrompt("Write 5 structured prompts for: ");
       if (act === "image" && typeof generateImageNow === "function") generateImageNow();
@@ -73,8 +69,7 @@
     rail.appendChild(b);
   });
 
-  document.body.appendChild(rail);
-var xoloProjectModules = [
+  var modules = [
     ["Frontend · index.html", "Explain or update XoloAI index.html: "],
     ["Frontend · styles.css", "Explain or update XoloAI styles.css: "],
     ["Frontend · app.js", "Explain or update XoloAI app.js: "],
@@ -87,35 +82,32 @@ var xoloProjectModules = [
     ["PWA · manifest.json & sw.js", "Check XoloAI installable PWA setup: "]
   ];
 
-  var projHead = document.createElement("button");
-  projHead.type = "button";
-  projHead.className = "xrail-item";
-  projHead.title = "Project Overview";
-  projHead.innerHTML =
-    '<span class="xrail-ico">' + ico('<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') + '</span>' +
-    '<span class="xrail-label">Project Overview</span>';
+  var projBtn = document.createElement("button");
+  projBtn.type = "button";
+  projBtn.className = "xrail-item";
+  projBtn.title = "Project Overview";
+  projBtn.innerHTML = '<span class="xrail-ico">' + ico('<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>') + '</span><span class="xrail-label">Project Overview</span>';
 
   var projTree = document.createElement("div");
   projTree.style.cssText = "display:none;flex-direction:column;gap:2px;margin:2px 0 6px 26px;padding-left:8px;border-left:1px solid #303030";
 
-  xoloProjectModules.forEach(function (mod) {
-    var item = document.createElement("button");
-    item.type = "button";
-    item.textContent = mod.at(0);
-    item.style.cssText = "background:transparent;border:none;color:#B4B4B4;font-size:12px;text-align:left;padding:4px 6px;border-radius:6px;cursor:pointer";
-    item.onmouseenter = function () { item.style.background = "#262626"; item.style.color = "#FFFFFF"; };
-    item.onmouseleave = function () { item.style.background = "transparent"; item.style.color = "#B4B4B4"; };
-    item.onclick = function () {
-      if (typeof usePrompt === "function") usePrompt(mod.at(1));
+  modules.forEach(function (m) {
+    var sub = document.createElement("button");
+    sub.type = "button";
+    sub.textContent = m[0];
+    sub.style.cssText = "background:transparent;border:none;color:#B4B4B4;font-size:12px;text-align:left;padding:4px 6px;border-radius:6px;cursor:pointer";
+    sub.onclick = function () {
+      if (typeof usePrompt === "function") usePrompt(m[1]);
     };
-    projTree.appendChild(item);
+    projTree.appendChild(sub);
   });
 
-  projHead.onclick = function () {
+  projBtn.onclick = function () {
     rail.classList.add("open");
     projTree.style.display = projTree.style.display === "none" ? "flex" : "none";
   };
 
-  rail.appendChild(projHead);
+  rail.appendChild(projBtn);
   rail.appendChild(projTree);
+  document.body.appendChild(rail);
 })();
