@@ -99,3 +99,4 @@ button:disabled {
   color: #09090B;
   border: 1px solid #FFFFFF;
 }
+#modelSelect { display: none !important; }
