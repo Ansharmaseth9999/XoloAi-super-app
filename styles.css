@@ -301,3 +301,93 @@ button:disabled {
 @media (max-width: 640px) { .xneu-card { grid-template-columns: 1fr; } }
 .xrail { scrollbar-width: none; }
 .xrail::-webkit-scrollbar { display: none; }
+.side, .top { display: none !important; }
+html, body, .main {
+  background: #212121 !important;
+  color: #ECECEC !important;
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+.main {
+  padding-left: 78px !important;
+  padding-right: 20px !important;
+}
+.dock {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto 14px !important;
+  background: #2F2F2F !important;
+  border: 1px solid #3F3F46 !important;
+  border-radius: 26px !important;
+  padding: 12px 14px 10px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dock #msgInp {
+  width: 100%;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: #ECECEC !important;
+  font-size: 15px;
+}
+.dock-row { display: flex; justify-content: space-between; align-items: center; }
+.dock-left, .dock-right { display: flex; align-items: center; gap: 8px; }
+.dock .icon-btn, .dock .send-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50% !important;
+  border: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.dock .icon-btn { background: transparent !important; color: #D4D4D8 !important; }
+.dock .icon-btn:hover { background: #3F3F46 !important; color: #FFFFFF !important; }
+.dock .send-icon { background: #FFFFFF !important; color: #171717 !important; }
+.xrail {
+  position: fixed;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  padding: 10px 8px;
+  border-radius: 24px;
+  background: #171717;
+  border: 1px solid #303030;
+  z-index: 900;
+  transition: width 0.22s ease;
+  scrollbar-width: none;
+}
+.xrail::-webkit-scrollbar { display: none; }
+.xrail.open { width: 256px; }
+.xrail-brand, .xrail-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px;
+  margin-bottom: 4px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #ECECEC;
+  cursor: pointer;
+  text-align: left;
+}
+.xrail-brand:hover, .xrail-item:hover { background: #2A2A2A; }
+.xrail-ico, .xrail-logo-brand {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.xrail-label { display: none; font-size: 13px; white-space: nowrap; }
+.xrail.open .xrail-label { display: inline; }
