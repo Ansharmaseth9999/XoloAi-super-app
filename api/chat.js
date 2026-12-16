@@ -1,3 +1,17 @@
+const ipHits = new Map();
+function allowIp(req) {
+  const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const entry = ipHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    ipHits.set(ip, { count: 1, resetAt: now + 60000 });
+    return true;
+  }
+  if (entry.count >= 20) return false;
+  entry.count += 1;
+  return true;
+}
+
 const https = require("https");
 
 function cleanHost(input, fallbackHost) {
@@ -43,7 +57,14 @@ function postJson(hostname, path, headers, payload) {
 
 module.exports = async function (req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-const auth = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
+if (!allowIp(req)) {
+    return res.status(429).json({ error: "1 minute me 20 messages ki limit poori hui. Thodi der baad try karein." });
+  }
+  const rawMsgs = Array.isArray(req.body && req.body.messages) ? req.body.messages.slice(-10) : [];
+  const safeMsgs = rawMsgs.map((x) => ({ role: x.role, content: String(x.content || "").slice(0, 4000) }));
+  if (req.body) req.body.messages = safeMsgs;
+  
+  const auth = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "").trim();
   if (auth.startsWith("xolo_")) {
     const crypto = require("crypto");
     const { createClient } = require("@supabase/supabase-js");
