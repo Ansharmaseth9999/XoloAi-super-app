@@ -6,8 +6,10 @@
 <title>XoloAI — Official AI Platform</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23000'/><polygon points='88,12 52,55 46,49' fill='%23E0061B'/><polygon points='12,88 48,45 54,51' fill='%23E0061B'/><path d='M25 27 H44 L58 41 L53 46 L42 35 H37 L49 47 L44 52 L25 27 Z' fill='%23E0061B'/><path d='M75 73 H56 L42 59 L47 54 L58 65 H63 L51 53 L56 48 L75 73 Z' fill='%23E0061B'/></svg>">
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 </head>
-<body>
+  <body>
 
 <aside class="side">
   <div>
@@ -153,5 +155,6 @@
 <script>window.renderEnterpriseDesk("xoloEnterpriseDesk");</script>
   <script src="models.js"></script>
   <script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("/sw.js"); }</script>
 </body>
 </html>
