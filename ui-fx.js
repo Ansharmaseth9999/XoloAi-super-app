@@ -5,7 +5,24 @@
   function ico(d) {
     return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
   }
-var LOGO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="4.5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19.5" cy="12" r="2.4"/></svg>';
+var LOGO = (function () {
+    var s = '<svg width="30" height="30" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="49" fill="#000000"/>';
+    for (var arm = 0; arm < 4; arm++) {
+      var col = arm % 2 === 0 ? "#FF0014" : "#FFFFFF";
+      var base = arm * (Math.PI / 2);
+      for (var r = 10; r <= 44; r += 4.2) {
+        var count = Math.max(2, Math.round(r / 7));
+        for (var j = 0; j < count; j++) {
+          var a = base + (r * 0.055) + (j * 0.14);
+          var x = (50 + Math.cos(a) * r).toFixed(1);
+          var y = (50 + Math.sin(a) * r).toFixed(1);
+          var rad = (0.7 + (r / 44) * 1.65).toFixed(2);
+          s += '<circle cx="' + x + '" cy="' + y + '" r="' + rad + '" fill="' + col + '"/>';
+        }
+      }
+    }
+    return s + '</svg>';
+  })();
   var items = [
     ["command", "XoloAI Command Chat", ico('<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>')],
     ["chat", "Chat", ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')],
