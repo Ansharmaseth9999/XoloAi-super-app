@@ -1,81 +1,52 @@
-window.XOLO_BRAND = {
-  company: "XOLOAI SOFTWARE COMPANY PRIVATE LIMITED",
-  industry: "Artificial Intelligence & Global Technology",
-  tagline: "ONE VISION. EVERYWHERE.",
-  founder: "ANSHARMA SETH",
-  role: "Founder & Global Chairman",
-  hq: "Lucknow, India",
-  colors: "Premium Red & Black",
-  mission: "To develop intelligent technology that empowers people, transforms businesses and creates new possibilities for the world.",
-  vision: "To build XOLOAI into a globally recognized AI, software, cloud computing and advanced technology ecosystem."
+window.XOLO_BRAND_V2 = {
+  company: "XOLOAI SOFTWARE COMPANY PVT. LTD.",
+  subtitle: "ALL-IN-ONE AI TECHNOLOGY & SAAS COMPANY",
+  vision: "ONE PLATFORM. MULTIPLE INDUSTRIES. UNLIMITED POSSIBILITIES."
 };
 
-window.XOLO_TOPICS_40 = [
-  "Artificial Intelligence (AI)", "Advanced AI Models", "Machine Learning", "Deep Learning",
-  "Generative AI", "AI Research & Development", "AI Agents & Automation", "Natural Language Processing (NLP)",
-  "Computer Vision", "AI Image Generation", "AI Video Generation", "Speech & Audio Intelligence",
-  "AI-Powered Search & Research", "Software Development", "Software as a Service (SaaS)", "Cloud Computing",
-  "Cloud Infrastructure", "AI Data Centres", "AI Supercomputing", "High-Performance Computing (HPC)",
-  "AI Research Platforms", "AI Infrastructure", "AI Model Training Infrastructure", "GPU Computing",
-  "AI Semiconductor Research", "API & Developer Ecosystem", "Enterprise Software", "Cybersecurity",
-  "Data Science & Analytics", "Robotics & Automation", "Digital Transformation", "Global Technology Infrastructure",
-  "Distributed Computing", "AI Model Hosting", "AI Safety & Reliability Engineering", "Cloud Storage & Networking",
-  "Autonomous AI Systems", "Edge AI Computing", "AI Hardware Research", "Scientific Computing"
+window.XOLO_ECOSYSTEMS_15 = [
+  { name: "1. AI Intelligence Ecosystem", items: ["AI Chatbot", "AI Reasoning", "AI Research", "AI Knowledge Base", "AI Memory", "Multi-Model AI", "AI Agents", "Multi-Agent Collaboration", "AI Assistant", "Voice AI"] },
+  { name: "2. AI Business Automation Ecosystem", items: ["Business Process Automation", "Workflow Automation", "AI Employee Automation", "Invoice Automation", "HR Automation", "Customer Support Automation", "Sales Automation", "Marketing Automation", "WhatsApp Automation", "Email Automation"] },
+  { name: "3. AI Office Ecosystem", items: ["Xolo Docs", "Xolo Sheets", "Xolo Slides", "Xolo Gmail", "Xolo Meet", "Xolo Calendar", "Xolo Drive", "Xolo PDF", "Xolo Notes", "Xolo Workspace"] },
+  { name: "4. AI Software Development Ecosystem", items: ["AI Coding", "Website Builder", "App Builder", "No-Code Development", "Low-Code Development", "AI Debugging", "Code Generation", "API Builder", "Database Builder", "Software Testing"] },
+  { name: "5. AI Marketing & Advertising Ecosystem", items: ["AI Social Media Manager", "AI Advertisement Generator", "AI SEO", "AI Content Writer", "AI Video Ads", "AI Brand Builder", "AI Email Campaigns", "AI Lead Generation", "AI Customer Acquisition", "Marketing Analytics"] },
+  { name: "6. AI Creative Studio Ecosystem", items: ["AI Image Generator", "AI Video Generator", "AI Voice Generator", "AI Music Generator", "AI Logo Designer", "AI Graphic Designer", "AI Presentation Maker", "AI Animation", "AI Photo Editor", "AI Video Editor"] },
+  { name: "7. AI Enterprise Ecosystem", items: ["Enterprise AI Assistant", "Enterprise Knowledge Management", "Employee Management", "Department Automation", "Project Management", "Financial Analytics", "Business Intelligence", "Enterprise Reporting", "Team Collaboration", "Custom AI Agents"] },
+  { name: "8. AI Finance & Accounting Ecosystem", items: ["Accounting Assistant", "Invoice Management", "Expense Tracking", "Financial Reporting", "Budget Planning", "Cash Flow Analysis", "Tax Document Assistance", "Payment Reconciliation", "Business Financial Analytics"] },
+  { name: "9. AI E-Commerce Ecosystem", items: ["Online Store Builder", "Product Listing Generator", "Inventory Management", "Order Management", "AI Shopping Assistant", "Customer Support", "Sales Analytics", "Product Recommendation", "E-Commerce Automation", "Multi-Store Management"] },
+  { name: "10. AI Customer Relationship Ecosystem", items: ["AI CRM", "Customer Database", "Lead Management", "Customer Tracking", "Sales Pipeline", "Customer Segmentation", "Customer Behaviour Analytics", "Follow-up Automation", "Customer Retention"] },
+  { name: "11. AI Data & Analytics Ecosystem", items: ["Data Analysis", "Excel Analysis", "Database Analytics", "Predictive Analytics", "Business Forecasting", "Data Visualization", "Report Generation", "Dashboard Builder", "Real-Time Analytics", "AI Decision Support"] },
+  { name: "12. AI Education & Research Ecosystem", items: ["AI Learning Assistant", "AI Tutor", "Research Assistant", "Academic Writing Assistance", "Document Research", "Knowledge Management", "Training Automation", "Corporate Learning", "Educational Content Creation"] },
+  { name: "13. AI Communication Ecosystem", items: ["AI Voice Calling", "AI Receptionist", "AI Meeting Assistant", "Meeting Transcription", "Translation", "Multilingual Communication", "AI Chat Support", "Email Management", "Team Communication"] },
+  { name: "14. AI Infrastructure Ecosystem", items: ["AI Cloud Platform", "AI API Platform", "AI Model Hosting", "GPU Computing", "AI Data Centres", "AI Model Training Infrastructure", "AI Storage", "AI Deployment", "AI Monitoring", "AI Security Infrastructure"] },
+  { name: "15. AI Security & Governance Ecosystem", items: ["Data Encryption", "Role-Based Access", "User Permissions", "Audit Logs", "Enterprise Security", "AI Governance", "Data Privacy", "Backup & Recovery", "Threat Monitoring", "Compliance Management"] }
 ];
 
-window.XOLO_VALUES_20 = [
-  "Innovation", "Intelligence", "Reliability", "Security", "Creativity",
-  "Performance", "Transparency", "Global Accessibility", "Customer Trust", "Continuous Development",
-  "Research Excellence", "Technological Independence", "Responsible AI", "Quality", "Long-Term Vision",
-  "Customer Satisfaction", "Integrity", "Collaboration", "Sustainability", "Excellence"
-];
-
-window.XOLO_PILLARS = [
+window.XOLO_PLANS_V2 = [
   {
-    id: "p1",
-    title: "Pillar 1 · AI & Intelligence",
-    items: [
-      "Artificial Intelligence", "Advanced AI Models", "Foundation Models", "Machine Learning",
-      "Deep Learning", "Generative AI", "AI Agents", "Advanced Reasoning",
-      "Multimodal AI", "AI Research", "AI Safety", "AI Automation"
-    ]
+    name: "BASIC PLAN - $199/MONTH",
+    items: ["Multi-Model AI Access", "10 AI Agents", "Standard AI Automation", "AI Research", "AI Coding", "AI Image Generation Credits", "AI Video Generation Credits", "AI Office Suite", "Basic CRM", "Standard Analytics", "AI Marketing", "Basic E-Commerce", "Limited API Access", "5 Team Members", "Standard Integrations", "Priority Support"]
   },
   {
-    id: "p2",
-    title: "Pillar 2 · Software & SaaS",
-    items: [
-      "AI Software Applications", "SaaS Platforms", "Enterprise Software", "Business Automation",
-      "AI Coding Tools", "Website & App Development", "Office Productivity Suite", "CRM & ERP",
-      "Developer Platforms", "API Ecosystem", "Collaboration Software", "Digital Business Solutions"
-    ]
-  },
-  {
-    id: "p3",
-    title: "Pillar 3 · Cloud & Computing",
-    items: [
-      "Cloud Computing", "GPU Computing", "Cloud Storage", "Cloud Databases",
-      "Virtual Machines", "AI Model Hosting", "Cloud Networking", "Distributed Computing",
-      "Serverless Computing", "Edge Computing", "Cloud Security", "Global Computing Network"
-    ]
-  },
-  {
-    id: "p4",
-    title: "Pillar 4 · Data Centres & Supercomputing",
-    items: [
-      "AI Data Centres", "AI Supercomputers", "High-Performance Computing", "GPU Clusters",
-      "AI Training Clusters", "Advanced Computing Infrastructure", "Global Data Centre Network", "AI Hardware Infrastructure",
-      "Computing Research Facilities", "High-Speed Networking", "Storage Infrastructure", "Energy-Efficient Computing"
-    ]
-  },
-  {
-    id: "p5",
-    title: "Pillar 5 · Research & Advanced Technology",
-    items: [
-      "AI Research & Development", "Advanced AI Research Laboratories", "Foundation Model Research", "AI Semiconductor Research",
-      "Robotics Research", "Autonomous Systems", "Scientific Research", "Quantum Computing Research",
-      "AI Safety Research", "Next-Generation Computing", "Emerging Technologies", "Future Technology Innovation"
-    ]
+    name: "PRO PLAN - $499/MONTH",
+    items: ["Advanced Multi-Model AI Access", "50 AI Agents", "Advanced AI Automation", "Advanced AI Research", "Advanced AI Coding", "Higher AI Image Credits", "Higher AI Video Credits", "Complete AI Office Suite", "Advanced CRM", "Advanced Analytics", "Advanced AI Marketing", "Advanced E-Commerce", "Higher API Limits", "15 Team Members", "Advanced Integrations", "Premium Priority Support"]
   }
+];
+
+window.XOLO_INDUSTRIES_10 = [
+  "Software Companies", "Marketing Agencies", "E-Commerce Companies", "Real Estate Companies", "Manufacturing Companies",
+  "Finance Companies", "Educational Institutions", "Healthcare Businesses", "Corporate Enterprises", "Startups"
+];
+
+window.XOLO_LEVELS_3 = [
+  { name: "Level 1 - XoloAI Applications", items: ["AI Software", "AI SaaS", "AI Business Tools", "AI Productivity"] },
+  { name: "Level 2 - XoloAI Intelligence", items: ["AI Models", "AI Research", "AI Agents", "AI Intelligence Engine"] },
+  { name: "Level 3 - XoloAI Infrastructure", items: ["AI Cloud", "AI APIs", "AI Data Centres", "AI Supercomputing", "AI Infrastructure"] }
+];
+
+window.XOLO_MARKETS = [
+  { name: "Indian Market", items: ["Hindi AI", "Indian Language Support", "UPI Payments", "GST Workflows", "WhatsApp Business Integration", "Indian Business Templates", "INR Billing", "DPDP Compliance"] },
+  { name: "International Market", items: ["English AI", "Multilingual AI", "International Payments", "International Tax Workflows", "Global Business Integrations", "Global Business Templates", "USD Billing", "GDPR Compliance"] }
 ];
 
 window.renderXoloEcosystem = function (targetId) {
@@ -83,58 +54,56 @@ window.renderXoloEcosystem = function (targetId) {
   if (!host) return;
   host.textContent = "";
 
-  const b = window.XOLO_BRAND;
-  const header = document.createElement("div");
-  header.className = "card";
-  const hTitle = document.createElement("div");
-  hTitle.className = "imp";
-  hTitle.textContent = b.company;
-  const hMeta = document.createElement("div");
-  hMeta.style.cssText = "font-size:12px;color:var(--muted);margin-top:4px";
-  hMeta.textContent = b.tagline + " · " + b.founder + " (" + b.role + ") · HQ Vision: " + b.hq;
-  const hMission = document.createElement("p");
-  hMission.style.cssText = "font-size:12.5px;margin-top:8px";
-  hMission.textContent = "Mission: " + b.mission + " Vision: " + b.vision;
-  header.appendChild(hTitle);
-  header.appendChild(hMeta);
-  header.appendChild(hMission);
-  host.appendChild(header);
+  const b = window.XOLO_BRAND_V2;
+  const hero = document.createElement("div");
+  hero.className = "card";
+  const ht = document.createElement("div");
+  ht.className = "imp";
+  ht.textContent = b.company;
+  const hs = document.createElement("div");
+  hs.style.cssText = "font-size:12px;color:var(--muted);margin-top:4px";
+  hs.textContent = b.subtitle + " · " + b.vision;
+  hero.appendChild(ht);
+  hero.appendChild(hs);
+  host.appendChild(hero);
 
-  window.XOLO_PILLARS.forEach(function (pillar) {
+  function addGroupCard(titleText, items, promptPrefix) {
     const card = document.createElement("div");
     card.className = "card";
-    const pt = document.createElement("div");
-    pt.className = "imp";
-    pt.textContent = pillar.title;
-    card.appendChild(pt);
-
+    const t = document.createElement("div");
+    t.className = "imp";
+    t.textContent = titleText;
+    card.appendChild(t);
     const grid = document.createElement("div");
     grid.className = "grid";
-    pillar.items.forEach(function (item) {
+    grid.style.marginTop = "8px";
+    items.forEach(function (label) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn-o";
-      btn.textContent = item;
+      btn.textContent = label;
       btn.onclick = function () {
         if (typeof usePrompt === "function") {
-          usePrompt("Act as XOLOAI (" + pillar.title + ") architect and build a practical blueprint for: " + item);
+          usePrompt(promptPrefix + label + ": ");
         }
       };
       grid.appendChild(btn);
     });
     card.appendChild(grid);
     host.appendChild(card);
-  });
+  }
 
-  const extra = document.createElement("div");
-  extra.className = "card";
-  const t40 = document.createElement("div");
-  t40.style.cssText = "font-size:12px;color:var(--muted);margin-bottom:6px";
-  t40.textContent = "40 Core Technology Topics: " + window.XOLO_TOPICS_40.join(" · ");
-  const v20 = document.createElement("div");
-  v20.style.cssText = "font-size:12px;color:var(--muted)";
-  v20.textContent = "20 Core Values: " + window.XOLO_VALUES_20.join(" · ");
-  extra.appendChild(t40);
-  extra.appendChild(v20);
-  host.appendChild(extra);
+  window.XOLO_ECOSYSTEMS_15.forEach(function (eco) {
+    addGroupCard(eco.name, eco.items, "Act as XoloAI (" + eco.name + ") and build a complete workflow for ");
+  });
+  window.XOLO_PLANS_V2.forEach(function (plan) {
+    addGroupCard(plan.name, plan.items, "Explain and configure " + plan.name + " feature: ");
+  });
+  addGroupCard("Target Customer Industries (10)", window.XOLO_INDUSTRIES_10, "Build a complete XoloAI solution package for ");
+  window.XOLO_LEVELS_3.forEach(function (lvl) {
+    addGroupCard(lvl.name, lvl.items, "Architect " + lvl.name + " module: ");
+  });
+  window.XOLO_MARKETS.forEach(function (mk) {
+    addGroupCard(mk.name, mk.items, "Configure " + mk.name + " capability: ");
+  });
 };
