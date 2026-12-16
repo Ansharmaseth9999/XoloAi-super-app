@@ -5,9 +5,8 @@
   function ico(d) {
     return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
   }
-
-  var LOGO = '<svg width="22" height="22" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15.5" stroke="#E0061B" stroke-width="2.4"/><path d="M12.5 12.5l11 11M23.5 12.5l-11 11" stroke="#E0061B" stroke-width="2.6" stroke-linecap="round"/></svg>';
-
+var LOGO = '<svg width="24" height="24" viewBox="0 0 100 100" fill="none"><polygon points="18,22 39,22 50,36 42,46 28,28 18,28" fill="#FF0014"/><polygon points="82,78 61,78 50,64 58,54 72,72 82,72" fill="#FF0014"/><polygon points="86,10 14,90 22,90 88,16" fill="#FF0014"/><polygon points="28,22 44,22 76,78 60,78" stroke="#FF0014" stroke-width="5" fill="none"/></svg>';
+ 
   var items = [
     ["command", "XoloAI Command Chat", ico('<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>')],
     ["chat", "Chat", ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')],
