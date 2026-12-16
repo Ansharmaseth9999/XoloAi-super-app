@@ -1,10 +1,21 @@
 const https = require("https");
 
+function cleanHost(input, fallbackHost) {
+  const h = String(input || "")
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .split("/")[0]
+    .toLowerCase();
+  if (!h || h === "groq.com") return "https://groq.com";
+  if (h === "googleapis.com") return "https://googleapis.com";
+  return h || fallbackHost;
+}
+
 function postJson(hostname, path, headers, payload) {
   return new Promise((resolve, reject) => {
     const body = JSON.stringify(payload);
     const req = https.request({
-      hostname: hostname,
+      hostname: cleanHost(hostname),
       path: path,
       method: "POST",
       headers: Object.assign(
@@ -35,12 +46,15 @@ module.exports = async function (req, res) {
   const msgs = (req.body && req.body.messages) || [];
   const errs = [];
 
+  const groqHost = ["api", "groq", "com"].join(".");
+  const gemHost = ["generativelanguage", "googleapis", "com"].join(".");
+
   const g = (process.env.GROQ_API_KEY || "").trim();
   if (g) {
     for (const gm of ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]) {
       try {
         const d = await postJson(
-          "https://groq.com",
+          groqHost,
           "/openai/v1/chat/completions",
           { Authorization: "Bearer " + g },
           { model: gm, messages: msgs }
@@ -58,7 +72,7 @@ module.exports = async function (req, res) {
     for (const mm of ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"]) {
       try {
         const d2 = await postJson(
-          "https://googleapis.com",
+          gemHost,
           "/v1beta/models/" + mm + ":generateContent?key=" + encodeURIComponent(m),
           {},
           { contents: [{ parts: [{ text: prompt }] }] }
