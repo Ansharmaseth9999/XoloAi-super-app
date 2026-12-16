@@ -299,3 +299,5 @@ button:disabled {
 }
 .xneu-status { margin-top: 8px; font-size: 12px; color: #16A34A; min-height: 16px; }
 @media (max-width: 640px) { .xneu-card { grid-template-columns: 1fr; } }
+.xrail { scrollbar-width: none; }
+.xrail::-webkit-scrollbar { display: none; }
