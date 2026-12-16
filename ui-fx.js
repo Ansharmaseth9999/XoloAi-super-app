@@ -1,5 +1,5 @@
 (function () {
-  ["xoloRail", "xoloNeuLogin", "xoloPlansModal", "xoloApiModal", "xoloPlugModal"].forEach(function (id) {
+  ["xoloRail", "xoloNeuLogin", "xoloApiModal", "xoloPlugModal"].forEach(function (id) {
     const old = document.getElementById(id);
     if (old) old.remove();
   });
@@ -55,20 +55,14 @@
       '<div class="xrb-brand">' + XOLO_LOGO + '<span>XoloAI</span></div>' +
       '<div class="xrb-white-card">' +
         '<div class="xrb-left">' +
-          '<div class="xrb-lock" id="xneuLock">' +
-            '<div class="xrb-shackle"></div>' +
-            '<div class="xrb-body"><span class="xrb-dot"></span><span class="xrb-check">OK</span></div>' +
-          '</div>' +
+          '<div class="xrb-lock" id="xneuLock"><div class="xrb-shackle"></div><div class="xrb-body"><span class="xrb-dot"></span><span class="xrb-check">OK</span></div></div>' +
           '<div class="xrb-foot">System Protected</div>' +
         '</div>' +
         '<div class="xrb-right">' +
           '<div class="xrb-kicker">AUTHENTICATION</div>' +
           '<h3 class="xrb-title">Welcome back</h3>' +
           '<input id="xneuEmail" class="xrb-input" type="email" placeholder="you@company.com">' +
-          '<div class="xrb-otp" id="xneuOtp">' +
-            '<input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">' +
-            '<input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">' +
-          '</div>' +
+          '<div class="xrb-otp" id="xneuOtp"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>' +
           '<button type="button" id="xneuSubmit" class="xrb-submit">SIGN IN</button>' +
           '<div id="xneuStatus" class="xrb-status"></div>' +
         '</div>' +
@@ -86,7 +80,7 @@
       '<div class="xrb-brand">' + XOLO_LOGO + '<span>XoloAI API Keys</span></div>' +
       '<div class="xrb-white-card xrb-single">' +
         '<input id="xapiLabel" class="xrb-input" type="text" placeholder="Key label (e.g. prod-app)">' +
-        '<button type="button" id="xapiCreate" class="xrb-submit">Generate Local Demo Key</button>' +
+        '<button type="button" id="xapiCreate" class="xrb-submit">Create API Key</button>' +
         '<div id="xapiOut" class="xrb-status"></div>' +
       '</div>' +
     '</div>';
@@ -140,7 +134,7 @@
   document.getElementById("xapiClose").onclick = function () { apiModal.hidden = true; };
   document.getElementById("xplugClose").onclick = function () { plugModal.hidden = true; };
 
-document.getElementById("xapiCreate").onclick = async function () {
+  document.getElementById("xapiCreate").onclick = async function () {
     const label = document.getElementById("xapiLabel").value.trim() || "default";
     const out = document.getElementById("xapiOut");
     if (typeof sb === "undefined" || !sb) {
@@ -156,18 +150,3 @@ document.getElementById("xapiCreate").onclick = async function () {
     out.textContent = "Key ban rahi hai...";
     const res = await fetch("/api/keys", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token
-      },
-      body: JSON.stringify({ label: label })
-    });
-    const data = await res.json();
-    out.textContent = res.ok
-      ? (data.label + ": " + data.apiKey + " (abhi copy kar lein)")
-      : ("Error: " + (data.error || "Failed"));
-  };
-
-  rail.querySelectorAll(".xrail-item").forEach(function (btn) {
-    btn.onclick = function () {
-      const act = btn.getAttribute("data-act");
