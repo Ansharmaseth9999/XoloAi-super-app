@@ -34,7 +34,8 @@
       <button class="nav" onclick="openSec('code',this)">Coding Lab</button>
       <button class="nav" onclick="openSec('biz',this)">Shop & Business Ops</button>
       <button class="nav" onclick="openSec('models',this)">16 AI Modes</button>
-     <button class="nav" onclick="openEcosystem(this)">Ecosystem</button>
+    <button class="nav" onclick="openSec('models',this);window.renderXoloModelsPage('xoloModelsPage')">Models</button>
+      <button class="nav" onclick="openEcosystem(this)">Ecosystem</button>
       <button class="nav" onclick="openSec('pay',this)">Subscription Plans</button>
     </div>
   </div>
@@ -101,8 +102,11 @@
         <div class="pcard"><div><div style="font-size:11px;color:var(--muted)">STARTER</div><div style="font-size:19px;font-weight:900;margin-top:3px">Basic · $199 <span style="font-size:12px;color:var(--muted)">/ 1 Month</span></div><p style="font-size:11.5px;color:var(--muted);margin-top:5px">400 messages/day · All 16 AI modes</p></div><button type="button" class="btn-w" onclick="startUpgrade('basic')">Choose Basic ($199)</button></div>
         <div class="pcard hot"><div><div class="imp" style="font-size:10.5px">POPULAR · +1 MONTH FREE TRIAL</div><div style="font-size:19px;font-weight:900;margin-top:3px">Pro · $499 <span style="font-size:12px;color:var(--muted)">/ 6 Months + 1 Mo Free</span></div><p style="font-size:11.5px;color:var(--muted);margin-top:5px">Total 7 months access · 1,000 messages/day</p></div><button type="button" class="btn-r" onclick="startUpgrade('pro')">Choose Pro ($499)</button></div>
         <div class="pcard"><div><div style="font-size:11px;color:var(--muted)">ANNUAL</div><div style="font-size:19px;font-weight:900;margin-top:3px">Yearly · $999 <span style="font-size:12px;color:var(--muted)">/ 1 Year</span></div><p style="font-size:11.5px;color:var(--muted);margin-top:5px">12 months access · 2,500 messages/day</p></div><button type="button" class="btn-w" onclick="startUpgrade('yearly')">Choose Yearly ($999)</button></div>
-         </div>
-    <section id="sec-eco" class="sec">
+             </div>
+  <section id="sec-models" class="sec">
+    <div id="xoloModelsPage"></div>
+  </section>
+      <section id="sec-eco" class="sec">
     <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div>
         <div class="imp" style="font-size:14px">XOLOAI Ecosystem</div>
@@ -147,7 +151,7 @@
 <script src="catalog.js"></script>
 <script src="enterprise.js"></script>
 <script>window.renderEnterpriseDesk("xoloEnterpriseDesk");</script>
-  <script src="app.js"></script>
+  <script src="models.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
