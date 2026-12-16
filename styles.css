@@ -405,3 +405,5 @@ html, body, .main {
   justify-content: center !important;
   flex-shrink: 0 !important;
 }
+.xrail-logo-brand { width: 32px !important; height: 32px !important; }
+.xolo-wordmark { font-size: 20px !important; font-weight: 900 !important; letter-spacing: 0.08em !important; color: #FFFFFF !important; }
