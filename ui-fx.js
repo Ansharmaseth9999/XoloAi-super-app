@@ -3,8 +3,7 @@
   if (old) old.remove();
 
   function ico(d) {
-    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>';
-  }
+  var LOGO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="2.4"/><rect x="3" y="10.8" width="18" height="2.4"/><rect x="3" y="16.6" width="18" height="2.4"/></svg>';
 var LOGO = (function () {
     var s = '<svg width="30" height="30" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="49" fill="#000000"/>';
     for (var arm = 0; arm < 4; arm++) {
