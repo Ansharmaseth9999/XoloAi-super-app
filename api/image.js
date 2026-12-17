@@ -1,6 +1,6 @@
 const https = require("https");
 
-function postJson(hostname, path, headers, payload) {
+function postRaw(hostname, path, headers, payload) {
   return new Promise((resolve, reject) => {
     const body = JSON.stringify(payload);
     const req = https.request({
@@ -12,15 +12,15 @@ function postJson(hostname, path, headers, payload) {
         headers
       )
     }, (res) => {
-      let raw = "";
-      res.on("data", (c) => { raw += c; });
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
       res.on("end", () => {
-        try {
-          const d = JSON.parse(raw);
-          if (res.statusCode >= 200 && res.statusCode < 300) resolve(d);
-          else reject(new Error((d.error && d.error.message) || ("HTTP " + res.statusCode)));
-        } catch (e) {
-          reject(new Error("HTTP " + res.statusCode));
+        const buf = Buffer.concat(chunks);
+        const ct = String(res.headers["content-type"] || "");
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          resolve({ buffer: buf, contentType: ct });
+        } else {
+          reject(new Error("HTTP " + res.statusCode + ": " + buf.toString("utf8").slice(0, 180)));
         }
       });
     });
@@ -36,7 +36,6 @@ module.exports = async function (req, res) {
 
   const requestText = String((req.body && req.body.prompt) || "").trim().slice(0, 1000);
   const prevPrompt = String((req.body && req.body.previousPrompt) || "").trim().slice(0, 800);
-  const hasPhoto = Boolean(req.body && req.body.hasPhoto);
   if (!requestText) return res.status(400).json({ error: "Prompt required" });
 
   let finalPrompt = prevPrompt
@@ -51,7 +50,7 @@ module.exports = async function (req, res) {
         "Convert the user's Hindi, Hinglish, or English image request into one detailed photorealistic English image prompt (max 45 words). " +
         "If a previous prompt is given, keep the same subject and composition and apply only the requested change. Return ONLY the prompt text.";
       const userText = (prevPrompt ? "Previous prompt: " + prevPrompt + "\n" : "") + "User request: " + requestText;
-      const d = await postJson(
+      const gRes = await postRaw(
         gemHost,
         "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(gemKey),
         {},
@@ -61,23 +60,74 @@ module.exports = async function (req, res) {
           generationConfig: { temperature: 0.3, maxOutputTokens: 160 }
         }
       );
+      const d = JSON.parse(gRes.buffer.toString("utf8"));
       const parts = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts;
       const rewritten = Array.isArray(parts) ? parts.map((p) => p.text || "").join("").trim() : "";
       if (rewritten) finalPrompt = rewritten.replace(/["`\n]/g, " ").trim();
     } catch (e) {}
   }
 
+  const errs = [];
+
+  const cfAccount = (process.env.CF_ACCOUNT_ID || "").trim();
+  const cfToken = (process.env.CF_API_TOKEN || "").trim();
+  if (cfAccount && cfToken) {
+    try {
+      const cfHost = ["api", "cloudflare", "com"].join(".");
+      const cfRes = await postRaw(
+        cfHost,
+        "/client/v4/accounts/" + encodeURIComponent(cfAccount) + "/ai/run/@cf/black-forest-labs/flux-1-schnell",
+        { Authorization: "Bearer " + cfToken },
+        { prompt: finalPrompt, num_steps: 4 }
+      );
+      const cfJson = JSON.parse(cfRes.buffer.toString("utf8"));
+      const b64 = cfJson && cfJson.result && cfJson.result.image;
+      if (b64) {
+        return res.status(200).json({
+          imageUrl: "data:image/jpeg;base64," + b64,
+          prompt: finalPrompt,
+          mode: "cloudflare-flux"
+        });
+      }
+    } catch (e) {
+      errs.push("Cloudflare: " + e.message);
+    }
+  }
+
+  const hfToken = (process.env.HF_TOKEN || "").trim();
+  if (hfToken) {
+    try {
+      const hfHost = ["router", "huggingface", "co"].join(".");
+      const hfRes = await postRaw(
+        hfHost,
+        "/hf-inference/models/black-forest-labs/FLUX.1-schnell",
+        { Authorization: "Bearer " + hfToken, Accept: "image/png" },
+        { inputs: finalPrompt }
+      );
+      if (hfRes.contentType.startsWith("image/")) {
+        return res.status(200).json({
+          imageUrl: "data:" + hfRes.contentType.split(";")[0] + ";base64," + hfRes.buffer.toString("base64"),
+          prompt: finalPrompt,
+          mode: "huggingface-flux"
+        });
+      }
+    } catch (e) {
+      errs.push("HuggingFace: " + e.message);
+    }
+  }
+
   const openaiKey = (process.env.OPENAI_API_KEY || "").trim();
   if (openaiKey) {
     try {
       const oaHost = ["api", "openai", "com"].join(".");
-      const imgRes = await postJson(
+      const oaRes = await postRaw(
         oaHost,
         "/v1/images/generations",
         { Authorization: "Bearer " + openaiKey },
         { model: "gpt-image-1", prompt: finalPrompt, size: "1024x1024" }
       );
-      const item = imgRes && imgRes.data && imgRes.data[0];
+      const oaJson = JSON.parse(oaRes.buffer.toString("utf8"));
+      const item = oaJson && oaJson.data && oaJson.data[0];
       if (item && item.b64_json) {
         return res.status(200).json({
           imageUrl: "data:image/png;base64," + item.b64_json,
@@ -85,24 +135,12 @@ module.exports = async function (req, res) {
           mode: "openai"
         });
       }
-      if (item && item.url) {
-        return res.status(200).json({ imageUrl: item.url, prompt: finalPrompt, mode: "openai" });
-      }
-    } catch (e) {}
+    } catch (e) {
+      errs.push("OpenAI: " + e.message);
+    }
   }
 
-  const seed = Math.floor(Math.random() * 999999);
-  const pollHost = ["image", "pollinations", "ai"].join(".");
-  const fallbackUrl =
-    "https://" + pollHost + "/prompt/" + encodeURIComponent(finalPrompt) +
-    "?width=1024&height=1024&model=flux&nologo=true&seed=" + seed;
-
-  return res.status(200).json({
-    imageUrl: fallbackUrl,
-    prompt: finalPrompt,
-    mode: "flux-fallback",
-    note: hasPhoto
-      ? "Uploaded selfie ka exact face lock karne ke liye server par multimodal image-edit API key zaroori hai; abhi prompt-based draft bana hai."
-      : ""
+  return res.status(502).json({
+    error: errs.join(" | ") || "Vercel me CF_ACCOUNT_ID + CF_API_TOKEN (ya HF_TOKEN) add karke Redeploy karein."
   });
 };
