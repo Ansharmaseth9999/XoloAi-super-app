@@ -113,22 +113,79 @@ function speakLastReply() { if (!("speechSynthesis" in window)) return; const c 
 
 async function generateImageNow() {
   const inp = document.getElementById("msgInp");
-  const topic = inp.value.trim() || prompt("Kis cheez ki AI Image banani hai?");
+  const topic = (inp && inp.value.trim()) || prompt("Kis cheez ki image banani hai?");
   if (!topic) return;
-  inp.value = "";
+  if (inp) inp.value = "";
   appendBubble("u", "Generate Image: " + topic);
+
   let finalPrompt = topic;
   try {
-    const res = await fetch(API_BASE + "/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: [{ role: "user", content: "Write ONLY one vivid 25-word English photorealistic image prompt for: " + topic }] }) });
+    const res = await fetch(API_BASE + "/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [
+          { role: "system", content: "Return ONLY a single concise English image generation prompt (max 30 words). No quotes, no intro, no markdown." },
+          { role: "user", content: topic }
+        ]
+      })
+    });
     const d = await res.json();
-    if (res.ok && d.reply) finalPrompt = d.reply.replace(/["\n]/g, " ").trim();
+    if (res.ok && d.reply) {
+      finalPrompt = String(d.reply).replace(/["`\n]/g, " ").trim().slice(0, 260);
+    }
   } catch (e) {}
+
   const seed = Math.floor(Math.random() * 999999);
-  const imgUrl = "https://pollinations.ai" + encodeURIComponent(finalPrompt) + "?width=1024&height=1024&nologo=true&seed=" + seed;
-  const box = document.getElementById("chatBox"), card = document.createElement("div");
+  const imgHost = ["image", "pollinations", "ai"].join(".");
+  const primaryUrl = "https://" + imgHost + "/prompt/" + encodeURIComponent(finalPrompt) + "?width=1024&height=1024&nologo=true&seed=" + seed;
+  const fallbackUrl = "https://" + imgHost + "/prompt/" + encodeURIComponent(topic) + "?width=768&height=768&model=flux&nologo=true&seed=" + seed;
+
+  const box = document.getElementById("chatBox");
+  const card = document.createElement("div");
   card.className = "msg a";
-  card.innerHTML = '<div style="font-size:11px;color:var(--muted);margin-bottom:6px">Prompt: ' + finalPrompt + '</div><img src="' + imgUrl + '" style="width:100%;max-width:360px;border-radius:10px;border:1px solid var(--border);display:block">';
-  box.appendChild(card); box.scrollTop = box.scrollHeight;
+
+  const status = document.createElement("div");
+  status.style.cssText = "font-size:12px;color:var(--muted);margin-bottom:6px";
+  status.textContent = "Generating image...";
+  card.appendChild(status);
+
+  const img = document.createElement("img");
+  img.alt = topic;
+  img.style.cssText = "width:100%;max-width:360px;border-radius:10px;border:1px solid var(--border);display:none";
+
+  const link = document.createElement("a");
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.download = "xoloai-image.png";
+  link.textContent = "Open / Download Image";
+  link.style.cssText = "display:none;margin-top:8px;font-size:12px;color:var(--text);text-decoration:underline";
+
+  let triedFallback = false;
+  img.onload = function () {
+    status.textContent = "Prompt: " + finalPrompt;
+    img.style.display = "block";
+    link.href = img.src;
+    link.style.display = "inline-block";
+    box.scrollTop = box.scrollHeight;
+  };
+  img.onerror = function () {
+    if (!triedFallback) {
+      triedFallback = true;
+      status.textContent = "Retrying image render...";
+      img.src = fallbackUrl;
+    } else {
+      status.textContent = "Image service busy right now. Retry in a few seconds or open direct link.";
+      link.href = fallbackUrl;
+      link.style.display = "inline-block";
+    }
+  };
+
+  card.appendChild(img);
+  card.appendChild(link);
+  box.appendChild(card);
+  box.scrollTop = box.scrollHeight;
+  img.src = primaryUrl;
 }
 function generateVideoNow() {
   const inp = document.getElementById("msgInp");
