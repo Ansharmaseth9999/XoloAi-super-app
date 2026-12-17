@@ -234,3 +234,4 @@ sc.onload = async () => {
   if (session && session.user) { document.getElementById("authState").textContent = session.user.email; document.getElementById("emailInp").style.display = "none"; document.getElementById("loginBtn").style.display = "none"; document.getElementById("logoutBtn").style.display = "inline-block"; }
 };
 document.head.appendChild(sc);
+<script src="chat-image.js"></script>
