@@ -9,6 +9,7 @@
   var LOGO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="5" width="18" height="2.4"/><rect x="3" y="10.8" width="18" height="2.4"/><rect x="3" y="16.6" width="18" height="2.4"/></svg>';
 
   var items = [
+   ["studio", "BG & Banner Studio", ico('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/>')],
     ["command", "XoloAI Command Chat", ico('<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>')],
     ["chat", "Chat", ico('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>')],
     ["coding", "Coding Lab & Business Dev Ops", ico('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>')],
@@ -44,6 +45,10 @@
     b.innerHTML = '<span class="xrail-ico">' + it[2] + '</span><span class="xrail-label">' + it[1] + '</span>';
     b.onclick = function () {
       var act = it[0];
+     if (act === "studio") {
+        var sm = document.getElementById("xoloStudioModal");
+        if (sm) sm.style.display = "flex";
+      }
       if (act === "command" && typeof usePrompt === "function") usePrompt("XoloAI Command: ");
       if (act === "chat" && typeof openSec === "function") openSec("chat");
       if (act === "coding" && typeof usePrompt === "function") usePrompt("Act as XoloAI Coding Lab and Business Development Ops: ");
