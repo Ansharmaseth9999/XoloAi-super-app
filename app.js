@@ -275,3 +275,16 @@ const sc = document.createElement("script");
 sc.src = "https://jsdelivr.net";
 sc.onload = async () => {
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  if (session && session.user) {
+    const st = document.getElementById("authState");
+    const ei = document.getElementById("emailInp");
+    const lb = document.getElementById("loginBtn");
+    const ob = document.getElementById("logoutBtn");
+    if (st) st.textContent = session.user.email;
+    if (ei) ei.style.display = "none";
+    if (lb) lb.style.display = "none";
+    if (ob) ob.style.display = "inline-block";
+  }
+};
+document.head.appendChild(sc);
