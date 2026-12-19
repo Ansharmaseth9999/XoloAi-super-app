@@ -21,20 +21,31 @@
     img.src = dataUrl;
   }
 
-  document.addEventListener("change", function (e) {
-    var f = e.target && e.target.files && e.target.files[0];
-    if (!f || !f.type || f.type.indexOf("image/") !== 0) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      resizeDataUrl(String(reader.result || ""), function (cleanPng) {
-        activePhotoDataUrl = cleanPng;
-        if (typeof appendBubble === "function") {
-          appendBubble("a", "Photo ready: " + f.name + ". Ab likho isme kya change karna hai.");
+  function bindFileInputs() {
+    ["filePick", "camPick"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el._xoloBound) return;
+      el._xoloBound = true;
+      el.onchange = function () {
+        var f = el.files && el.files[0];
+        if (!f) return;
+        if (f.type && f.type.indexOf("image/") === 0) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            resizeDataUrl(String(reader.result || ""), function (cleanPng) {
+              activePhotoDataUrl = cleanPng;
+              if (typeof appendBubble === "function") {
+                appendBubble("a", "Photo attached: " + f.name + ". Ab likho isme kya change karna hai.");
+              }
+            });
+          };
+          reader.readAsDataURL(f);
+        } else if (typeof pickFile === "function") {
+          pickFile(el);
         }
-      });
-    };
-    reader.readAsDataURL(f);
-  }, true);
+      };
+    });
+  }
 
   function wantsImage(text) {
     if (activePhotoDataUrl) return true;
@@ -86,18 +97,41 @@
     }
   }
 
-  var form = document.querySelector("form.dock");
-  var inp = document.getElementById("msgInp");
-  if (form && inp) {
-    form.addEventListener("submit", function (e) {
-      var text = inp.value.trim();
-      if (!text) return;
-      if (wantsImage(text)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        inp.value = "";
-        runImageFlow(text);
-      }
-    }, true);
+  function handleSend(e) {
+    var inp = document.getElementById("msgInp");
+    if (!inp) return;
+    var text = inp.value.trim();
+    if (!text) return;
+    if (e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+    inp.value = "";
+    if (wantsImage(text)) {
+      runImageFlow(text);
+    } else if (typeof window.sendMsg === "function") {
+      inp.value = text;
+      window.sendMsg();
+    }
   }
+
+  function bindSend() {
+    var btn = document.getElementById("sendBtn");
+    var inp = document.getElementById("msgInp");
+    if (btn && !btn._xoloSendBound) {
+      btn._xoloSendBound = true;
+      btn.type = "button";
+      btn.addEventListener("click", handleSend, true);
+    }
+    if (inp && !inp._xoloKeyBound) {
+      inp._xoloKeyBound = true;
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) handleSend(e);
+      }, true);
+    }
+  }
+
+  bindFileInputs();
+  bindSend();
+  setTimeout(function () { bindFileInputs(); bindSend(); }, 400);
 })();
