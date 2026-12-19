@@ -97,20 +97,23 @@
     }
   }
 
-  function handleSend(e) {
+ function handleSend(e) {
     var inp = document.getElementById("msgInp");
     if (!inp) return;
     var text = inp.value.trim();
     if (!text) return;
-    if (e) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-    }
-    inp.value = "";
     if (wantsImage(text)) {
+      if (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+      inp.value = "";
       runImageFlow(text);
     } else if (typeof window.sendMsg === "function") {
-      inp.value = text;
+      if (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
       window.sendMsg();
     }
   }
