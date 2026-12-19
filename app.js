@@ -10,7 +10,7 @@ const MODES = [
 ];
 
 let sb = null;
-let currentMode = MODES.at(0);
+let currentMode = MODES[0];
 let chats = JSON.parse(localStorage.getItem("xolo_chats_v1") || "[]");
 let activeId = null;
 let attached = "";
@@ -19,7 +19,7 @@ const sel = document.getElementById("modelSelect");
 if (sel) {
   MODES.forEach((m) => sel.add(new Option(m.name, m.id)));
   sel.onchange = () => {
-    currentMode = MODES.find((m) => m.id === sel.value) || MODES.at(0);
+    currentMode = MODES.find((m) => m.id === sel.value) || MODES[0];
   };
 }
 
@@ -138,7 +138,7 @@ function appendBubble(role, text) {
 }
 
 function pickFile(inp) {
-  const f = inp.files && inp.files.item(0);
+  const f = inp.files && inp.files[0];
   if (!f) return;
   const r = new FileReader();
   r.onload = () => {
@@ -154,7 +154,7 @@ function startSiriMic() {
   const r = new SR();
   r.lang = "en-IN";
   r.onresult = (e) => {
-    document.getElementById("msgInp").value = e.results.item(0).item(0).transcript;
+    document.getElementById("msgInp").value = e.results[0][0].transcript;
     sendMsg();
   };
   r.start();
