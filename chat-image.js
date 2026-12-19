@@ -47,9 +47,11 @@
     });
   }
 
-  function wantsImage(text) {
+ function wantsImage(text) {
     if (activePhotoDataUrl) return true;
-    return /(image|photo|pic|picture|poster|banner|logo|portrait|palace|architecture|suit|banao|bana do|banake|generate image|edit photo)/i.test(text);
+    var t = String(text || "").toLowerCase();
+    return /\b(image|images|photo|photos|pic|pics|picture|poster|banner|logo|wallpaper|illustration|sketch|drawing|portrait|art|design)\b/.test(t) &&
+      /\b(banao|bana|banake|dikhao|create|generate|make|draw|design)\b/.test(t);
   }
 
   async function runImageFlow(text) {
