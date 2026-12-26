@@ -39,11 +39,9 @@
     "#xoloAuthModal .xl-arc { position:absolute; inset:4px; border-radius:50%; border:2.5px solid rgba(255,255,255,0.06); border-top-color:#E0061B; border-right-color:#E0061B; animation:xoloOrbit 3s linear infinite; }" +
     "#xoloAuthModal .xl-ring.busy .xl-arc { animation-duration:0.65s; }" +
     "#xoloAuthModal .xl-ring.ok .xl-arc { border-color:#E0061B; animation:none; }" +
-    "#xoloAuthModal .xl-inp { width:100%; box-sizing:border-box; border:1px solid rgba(255,255,255,0.06); outline:none; border-radius:999px; padding:13px 16px; font-size:13.5px; color:#FFFFFF; background:#09090C; box-shadow:inset 4px 4px 10px rgba(0,0,0,0.92), inset -2px -2px 6px rgba(255,255,255,0.03); transition:border-color 0.2s ease; }" +
+    "#xoloAuthModal .xl-inp { width:100%; box-sizing:border-box; border:1px solid rgba(255,255,255,0.06); outline:none; border-radius:999px; padding:13px 16px; font-size:13.5px; color:#FFFFFF; background:#09090C; box-shadow:inset 4px 4px 10px rgba(0,0,0,0.92), inset -2px -2px 6px rgba(255,255,255,0.03); }" +
     "#xoloAuthModal .xl-inp:focus { border-color:rgba(224,6,27,0.75); }" +
-    "#xoloAuthModal .xl-go { width:64px; height:64px; border-radius:50%; border:1.5px solid rgba(224,6,27,0.55); margin:16px auto 0; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#1D1D24,#0B0B0E); color:#FFFFFF; font-size:21px; cursor:pointer; box-shadow:10px 10px 24px rgba(0,0,0,0.88), -4px -4px 12px rgba(255,255,255,0.04); transition:transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease; }" +
-    "#xoloAuthModal .xl-go:hover { background:linear-gradient(145deg,#E0061B,#9F0413); box-shadow:0 0 28px rgba(224,6,27,0.45); }" +
-    "#xoloAuthModal .xl-go:active { transform:scale(0.93); }";
+    "#xoloAuthModal .xl-go { width:64px; height:64px; border-radius:50%; border:1.5px solid rgba(224,6,27,0.55); margin:16px auto 0; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#1D1D24,#0B0B0E); color:#FFFFFF; font-size:21px; cursor:pointer; box-shadow:10px 10px 24px rgba(0,0,0,0.88), -4px -4px 12px rgba(255,255,255,0.04); }";
   document.head.appendChild(css);
 
   var modal = document.createElement("div");
@@ -59,10 +57,10 @@
       '</div>' +
       '<div class="xl-ring" id="xaRing">' +
         '<div class="xl-arc"></div>' +
-        '<span id="xaRingGlyph" style="font-size:20px;font-weight:900;letter-spacing:0.04em;color:#FFFFFF">X</span>' +
+        '<span id="xaRingGlyph" style="font-size:20px;font-weight:900;color:#FFFFFF">X</span>' +
       '</div>' +
       '<div style="text-align:center;margin-bottom:14px">' +
-        '<div id="xaTitle" style="font-size:21px;font-weight:800;letter-spacing:-0.02em">Welcome back</div>' +
+        '<div id="xaTitle" style="font-size:21px;font-weight:800">Welcome back</div>' +
         '<div style="font-size:12px;color:#8E8E98;margin-top:3px">XoloAI Private Executive Workspace</div>' +
       '</div>' +
       '<div class="xl-pill" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px">' +
@@ -77,22 +75,13 @@
         '</div>' +
       '</div>' +
       '<div id="xaPhoneBox" style="display:none;flex-direction:column;gap:9px">' +
-        '<input id="xaPhone" class="xl-inp" type="tel" placeholder="+919876543210">' +
+        '<input id="xaPhone" class="xl-inp" type="tel" placeholder="10-digit mobile or +91...">' +
         '<input id="xaOtp" class="xl-inp" type="text" inputmode="numeric" placeholder="6-digit OTP" style="display:none;text-align:center;letter-spacing:0.2em">' +
       '</div>' +
       '<button id="xaGo" class="xl-go" type="button" title="Continue">&#8594;</button>' +
       '<div id="xaMsg" style="margin-top:11px;font-size:12px;text-align:center;color:#F87171;min-height:16px"></div>' +
     '</div>';
   document.body.appendChild(modal);
-
-  var card = document.getElementById("xlCard");
-  card.addEventListener("pointermove", function (e) {
-    var r = card.getBoundingClientRect();
-    var rx = (((e.clientY - r.top) / r.height) - 0.5) * -6;
-    var ry = (((e.clientX - r.left) / r.width) - 0.5) * 6;
-    card.style.transform = "perspective(1000px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
-  });
-  card.addEventListener("pointerleave", function () { card.style.transform = ""; });
 
   var isJoin = false;
   var mode = "email";
@@ -158,3 +147,25 @@
     ring.classList.remove("busy");
     ring.classList.add("ok");
     glyph.textContent = "OK";
+    glyph.style.color = "#E0061B";
+    msg.style.color = "#4ADE80";
+    msg.textContent = "Signed in as " + label;
+    setTimeout(function () { modal.style.display = "none"; }, 750);
+  }
+
+  document.getElementById("xaGo").onclick = function () {
+    msg.style.color = "#9CA3AF";
+    msg.textContent = "Connecting...";
+    ring.classList.add("busy");
+
+    ensureSupabase(async function (client) {
+      if (!client) {
+        ring.classList.remove("busy");
+        msg.style.color = "#F87171";
+        msg.textContent = "Supabase SDK load nahi hua. Page reload karein.";
+        return;
+      }
+      try {
+        if (mode === "email") {
+          var em = document.getElementById("xaEmail").value.trim();
+          var pw = document.getElementById("xaPass").value;
