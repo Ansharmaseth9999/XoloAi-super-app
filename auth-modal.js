@@ -13,7 +13,6 @@
     "  background: linear-gradient(155deg, #17171B 0%, #0D0D10 100%);",
     "  color: #F4F4F5; border: 1px solid rgba(224, 6, 27, 0.35);",
     "  box-shadow: 20px 24px 55px rgba(0, 0, 0, 0.88), -8px -8px 24px rgba(255, 255, 255, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.1);",
-    "  transition: transform 0.2s ease;",
     "}",
     "#xoloAuthModal .xa-well {",
     "  background: #0B0B0E; border-radius: 999px; padding: 5px;",
@@ -72,7 +71,7 @@
       '</div>' +
       '<div class="xa-ring-wrap" id="xaRing">' +
         '<div class="xa-ring-arc"></div>' +
-        '<svg id="xaRingIcon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+        '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
           '<path d="M12 11a2 2 0 0 0-2 2c0 2.5.5 4.5 1.5 6.5"/>' +
           '<path d="M14 13c0 2-.3 3.5-1 5"/>' +
           '<path d="M8 13a4 4 0 0 1 8 0c0 1.5-.2 2.8-.6 4"/>' +
@@ -81,7 +80,7 @@
       '</div>' +
       '<div style="text-align:center;margin-bottom:14px">' +
         '<div id="xaTitle" style="font-size:21px;font-weight:800">Welcome back</div>' +
-        '<div id="xaSub" style="font-size:12px;color:#8E8E98;margin-top:3px">Sign in to your XoloAI workspace</div>' +
+        '<div style="font-size:12px;color:#8E8E98;margin-top:3px">Sign in to your XoloAI workspace</div>' +
       '</div>' +
       '<div class="xa-well" style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px">' +
         '<button id="xaMethodEmail" type="button" style="border:none;border-radius:999px;padding:7px;font-size:11.5px;font-weight:700;cursor:pointer;background:#1F1F26;color:#FFFFFF">Email + Password</button>' +
@@ -184,3 +183,4 @@
         var pass = document.getElementById("xaPass").value;
         var name = document.getElementById("xaName").value.trim();
         if (!email || pass.length < 6) throw new Error("Valid email aur min 6 char password dalein.");
+        var res = authMode === "signin"
