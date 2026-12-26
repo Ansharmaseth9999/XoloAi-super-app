@@ -70,7 +70,7 @@
         if (lbl) alert("Key create karne ke liye pehle Sign In karein (/api/keys).");
       }
       if (act === "plugin" && typeof usePrompt === "function") usePrompt("Enable Hinglish and DLP secret check for: ");
-      if (act === "login" && typeof sendMagicLink === "function") {
+     if (act === "login" && typeof sendMagicLink === "function") {
         var em = prompt("Sign In email address:");
         var ei = document.getElementById("emailInp");
         if (em && ei) { ei.value = em; sendMagicLink(); }
